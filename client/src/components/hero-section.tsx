@@ -6,16 +6,13 @@ export default function HeroSection() {
     const element = document.getElementById("portfolio");
     if (element) {
       const offsetTop = element.offsetTop - 80;
-      window.scrollTo({
-        top: offsetTop,
-        behavior: "smooth",
-      });
+      window.scrollTo({ top: offsetTop, behavior: "smooth" });
     }
   };
 
   const downloadResume = () => {
     const link = document.createElement("a");
-    link.href = "/resume.pdf"; // Ensure this file is placed in the public directory
+    link.href = "/resume.pdf"; // Ensure this file is in the 'public' directory
     link.download = "Manjunath_BM_Resume.pdf";
     link.click();
   };
@@ -32,7 +29,7 @@ export default function HeroSection() {
           {/* Professional headshot */}
           <div className="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-white/30 shadow-2xl">
             <img
-              src="/images/profile.jpg" // Make sure this is in the 'public/images' directory
+              src="/images/profile.jpg" 
               alt="My Profile Photo"
               className="w-48 h-48 rounded-full mx-auto border-4 border-white object-cover mt-4"
             />
@@ -46,8 +43,10 @@ export default function HeroSection() {
               Electronics Engineer & Embedded Systems Specialist
             </p>
             <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed text-white/80">
-              Developing innovative embedded solutions and automotive systems that drive technological advancement. 
-              Passionate about robotics, IoT, and creating intelligent systems that solve real-world problems.
+              Developing innovative embedded solutions and automotive systems
+              that drive technological advancement. Passionate about robotics,
+              IoT, and creating intelligent systems that solve real-world
+              problems.
             </p>
           </div>
 
