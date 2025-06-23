@@ -31,6 +31,7 @@ export default function HeroSection() {
             <img
               src="/images/profile.jpg"
               alt="My Profile Photo"
+              className="w-48 h-48 rounded-full mx-auto border-4 border-white object-cover mt-4"
             />
           </div>
 
