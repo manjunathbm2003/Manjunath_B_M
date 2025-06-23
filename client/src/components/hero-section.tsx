@@ -1,3 +1,4 @@
+import profileImage from "../attached_assets/profile.jpg";
 import { ChevronDown, Download, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -29,7 +30,7 @@ export default function HeroSection() {
           {/* Professional headshot */}
           <div className="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-white/30 shadow-2xl">
             <img
-              src="/images/profile.jpg" 
+              src={profileImage} 
               alt="My Profile Photo"
               className="w-48 h-48 rounded-full mx-auto border-4 border-white object-cover mt-4"
             />
