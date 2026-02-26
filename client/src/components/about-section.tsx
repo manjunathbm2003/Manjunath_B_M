@@ -12,7 +12,7 @@ export default function AboutSection() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="about" className="py-20 bg-muted/50" ref={ref}>
+    <section id="about" className="py-16 sm:py-20 bg-muted/50" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center mb-16"
@@ -20,7 +20,7 @@ export default function AboutSection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">About Me</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">About Me</h2>
           <motion.div
             className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full section-title-underline"
             initial={{ scaleX: 0 }}
@@ -38,13 +38,13 @@ export default function AboutSection() {
         >
           <div className="space-y-6">
             <motion.h3
-              className="text-3xl font-semibold text-foreground mb-6"
+              className="text-2xl sm:text-3xl font-semibold text-foreground mb-4 sm:mb-6"
               variants={{ initial: { opacity: 0, x: -20 }, animate: { opacity: 1, x: 0 } }}
             >
               Hello! I&apos;m Manjunath
             </motion.h3>
             <motion.p
-              className="text-lg text-muted-foreground leading-relaxed"
+              className="text-base sm:text-lg text-muted-foreground leading-relaxed"
               variants={{ initial: { opacity: 0, x: -20 }, animate: { opacity: 1, x: 0 } }}
             >
               Electronics Engineering graduate with a strong pull toward both hardware and software. 
@@ -52,14 +52,14 @@ export default function AboutSection() {
               I like finding small problems and solving them with code until the whole team depends on it.
             </motion.p>
             <motion.p
-              className="text-lg text-muted-foreground leading-relaxed"
+              className="text-base sm:text-lg text-muted-foreground leading-relaxed"
               variants={{ initial: { opacity: 0, x: -20 }, animate: { opacity: 1, x: 0 } }}
             >
               My curiosity is in hardware you can touch: autonomous delivery robots, smart hand gloves for paralyzed users, STM32, CAN, and the like. 
               I aim to join a product company that designs and builds hardware end-to-end — from PCB and firmware to the final product — not only testing it, but owning it.
             </motion.p>
 
-            <div className="grid grid-cols-2 gap-8 pt-8">
+            <div className="grid grid-cols-2 gap-6 sm:gap-8 pt-6 sm:pt-8">
               <div>
                 <h4 className="font-semibold text-foreground mb-2">Location</h4>
                 <p className="text-muted-foreground">Mysore, Karnataka</p>
@@ -87,7 +87,7 @@ export default function AboutSection() {
               <img
                 src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400"
                 alt="Arduino microcontroller with code on screen showing embedded programming development"
-                className="rounded-2xl shadow-2xl w-full max-w-lg"
+                className="rounded-2xl shadow-2xl w-full max-w-lg h-auto"
               />
               {/* STM32-style status LEDs on "board" corner */}
               <div className="absolute -top-1 -right-1 flex gap-1 rounded-lg bg-black/70 px-2 py-1.5">

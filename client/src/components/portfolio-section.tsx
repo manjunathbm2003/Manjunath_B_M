@@ -79,15 +79,15 @@ export default function PortfolioSection() {
   const cardItem = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
 
   return (
-    <section id="portfolio" className="py-20 bg-muted/30" ref={ref}>
+    <section id="portfolio" className="py-16 sm:py-20 bg-muted/30" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
             Featured Projects
           </h2>
           <motion.div
@@ -118,7 +118,7 @@ export default function PortfolioSection() {
                 <img
                   src={project.image}
                   alt={`${project.title} interface`}
-                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-48 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="project-overlay absolute inset-0 bg-portfolio-primary/90 opacity-0 group-hover:opacity-100 flex items-center justify-center">
                   <div className="text-center text-white">
@@ -127,8 +127,8 @@ export default function PortfolioSection() {
                   </div>
                 </div>
               </div>
-              <div className="p-8">
-                <h3 className="text-2xl font-bold text-foreground mb-3">{project.title}</h3>
+              <div className="p-5 sm:p-8">
+                <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2 sm:mb-3">{project.title}</h3>
                 <p className="text-muted-foreground mb-4 leading-relaxed">{project.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.technologies.map((tech, techIndex) => (

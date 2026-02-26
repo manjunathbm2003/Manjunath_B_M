@@ -93,15 +93,15 @@ export default function ExperienceSection() {
   };
 
   return (
-    <section id="experience" className="py-20 bg-background" ref={ref}>
+    <section id="experience" className="py-16 sm:py-20 bg-background" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Professional Experience</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">Professional Experience</h2>
           <motion.div
             className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full section-title-underline"
             initial={{ scaleX: 0 }}
@@ -124,7 +124,7 @@ export default function ExperienceSection() {
             <motion.div
               key={index}
               variants={cardItem}
-              className="bg-card rounded-2xl p-8 hover-lift shadow-sm border border-border card-circuit-border"
+              className="bg-card rounded-2xl p-5 sm:p-8 hover-lift shadow-sm border border-border card-circuit-border"
             >
               <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
                 <div className="flex-1">

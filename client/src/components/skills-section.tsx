@@ -60,15 +60,15 @@ export default function SkillsSection() {
   const item = { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } };
 
   return (
-    <section id="skills" className="py-20 bg-muted/30" ref={sectionRef}>
+    <section id="skills" className="py-16 sm:py-20 bg-muted/30" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
           initial={{ opacity: 0, y: 20 }}
           animate={headerInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Skills & Expertise</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">Skills & Expertise</h2>
           <motion.div
             className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full section-title-underline"
             initial={{ scaleX: 0 }}
@@ -120,7 +120,7 @@ export default function SkillsSection() {
           >
             <h3 className="text-2xl font-semibold text-foreground mb-8">Technologies</h3>
             <motion.div
-              className="grid grid-cols-3 gap-6"
+              className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6"
               variants={container}
               initial="hidden"
               animate={headerInView ? "visible" : "hidden"}
@@ -129,12 +129,12 @@ export default function SkillsSection() {
                 <motion.div
                   key={index}
                   variants={item}
-                  className="text-center group hover-lift bg-card border border-border p-6 rounded-xl card-circuit-border"
+                  className="text-center group hover-lift bg-card border border-border p-4 sm:p-6 rounded-xl card-circuit-border min-h-[100px] sm:min-h-0 flex flex-col items-center justify-center"
                 >
-                  <div className="w-16 h-16 mx-auto mb-4 bg-muted rounded-xl flex items-center justify-center group-hover:bg-portfolio-primary/20 transition-colors duration-300">
-                    <span className="text-3xl">{tech.icon}</span>
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-2 sm:mb-4 bg-muted rounded-xl flex items-center justify-center group-hover:bg-portfolio-primary/20 transition-colors duration-300 flex-shrink-0">
+                    <span className="text-2xl sm:text-3xl">{tech.icon}</span>
                   </div>
-                  <h4 className="font-semibold text-foreground">{tech.name}</h4>
+                  <h4 className="font-semibold text-foreground text-sm sm:text-base">{tech.name}</h4>
                 </motion.div>
               ))}
             </motion.div>

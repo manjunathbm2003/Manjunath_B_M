@@ -54,9 +54,9 @@ export default function Navigation() {
   return (
     <nav className="fixed top-0 w-full bg-background/95 backdrop-blur-sm border-b border-border z-50 transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-14 sm:h-16">
           <div className="flex-shrink-0">
-            <span className="text-2xl font-bold text-portfolio-primary">MBM</span>
+            <span className="text-xl sm:text-2xl font-bold text-portfolio-primary">MBM</span>
           </div>
           
           <div className="hidden md:block">
@@ -82,7 +82,8 @@ export default function Navigation() {
               variant="ghost"
               size="icon"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-portfolio-secondary hover:text-portfolio-primary"
+              className="text-portfolio-secondary hover:text-portfolio-primary min-h-[44px] min-w-[44px] touch-manipulation"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             >
               {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
@@ -90,15 +91,15 @@ export default function Navigation() {
         </div>
       </div>
       
-      {/* Mobile menu */}
+      {/* Mobile menu – touch-friendly targets */}
       {isMenuOpen && (
-        <div className="md:hidden bg-background border-t border-border">
-          <div className="px-4 pt-2 pb-3 space-y-1">
+        <div className="md:hidden bg-background border-t border-border pb-safe">
+          <div className="px-4 pt-2 pb-4 space-y-0">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="block w-full text-left py-2 text-portfolio-secondary hover:text-portfolio-primary font-medium transition-colors duration-300"
+                className="block w-full text-left py-3.5 min-h-[44px] text-portfolio-secondary hover:text-portfolio-primary active:bg-muted/50 font-medium transition-colors duration-300 rounded-md px-2 -mx-2"
               >
                 {item.label}
               </button>

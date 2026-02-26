@@ -8,7 +8,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-muted border-t border-border text-foreground py-12">
+    <footer className="bg-muted border-t border-border text-foreground py-8 sm:py-12 pb-safe">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <div className="flex justify-center space-x-6 mb-8">

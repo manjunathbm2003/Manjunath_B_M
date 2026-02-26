@@ -44,15 +44,15 @@ export default function CertificationsSection() {
   const cardItem = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
 
   return (
-    <section id="certifications" className="py-20 bg-background" ref={ref}>
+    <section id="certifications" className="py-16 sm:py-20 bg-background" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Certifications</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">Certifications</h2>
           <motion.div
             className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full section-title-underline"
             initial={{ scaleX: 0 }}
@@ -75,7 +75,7 @@ export default function CertificationsSection() {
             <motion.div
               key={index}
               variants={cardItem}
-              className="bg-card rounded-2xl p-6 hover-lift shadow-sm border border-border card-circuit-border group"
+              className="bg-card rounded-2xl p-5 sm:p-6 hover-lift shadow-sm border border-border card-circuit-border group"
             >
               <div className="flex items-start justify-between mb-4">
                 <div className="w-12 h-12 bg-portfolio-primary/20 rounded-xl flex items-center justify-center group-hover:bg-portfolio-primary/30 transition-colors duration-300">

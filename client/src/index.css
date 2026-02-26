@@ -70,10 +70,34 @@
 
   body {
     @apply bg-background text-foreground font-['Inter',sans-serif] antialiased;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  /* Touch-friendly: reduce delay and improve tap targets */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* Prevents zoom on focus in iOS */
+  }
+
+  /* Safe area for notched devices (e.g. iPhone) */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0);
   }
 }
 

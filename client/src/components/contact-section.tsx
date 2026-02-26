@@ -90,15 +90,15 @@ export default function ContactSection() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="contact" className="py-20 bg-background" ref={ref}>
+    <section id="contact" className="py-16 sm:py-20 bg-background pb-safe" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Let&apos;s Work Together</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">Let&apos;s Work Together</h2>
           <motion.div
             className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full section-title-underline"
             initial={{ scaleX: 0 }}
@@ -160,7 +160,7 @@ export default function ContactSection() {
 
           {/* Contact Form */}
           <motion.div
-            className="bg-card border border-border p-8 rounded-2xl card-circuit-border"
+            className="bg-card border border-border p-5 sm:p-8 rounded-2xl card-circuit-border"
             initial={{ opacity: 0, x: 24 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.3 }}
@@ -234,7 +234,7 @@ export default function ContactSection() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-portfolio-primary text-primary-foreground py-4 rounded-lg font-semibold hover:bg-portfolio-primary/90 transition-all duration-300 hover:scale-105 shadow-lg"
+                className="w-full min-h-[48px] bg-portfolio-primary text-primary-foreground py-3 sm:py-4 rounded-lg font-semibold hover:bg-portfolio-primary/90 transition-all duration-300 active:scale-[0.98] shadow-lg touch-manipulation"
               >
                 <Send className="mr-2 h-5 w-5" />
                 {isSubmitting ? "Sending..." : "Send Message"}
