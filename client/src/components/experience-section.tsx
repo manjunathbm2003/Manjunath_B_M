@@ -12,15 +12,15 @@ interface Experience {
 export default function ExperienceSection() {
   const experiences: Experience[] = [
     {
-      title: "Associate Engineer",
+      title: "Engineer",
       company: "L&T Technology Services",
       location: "India",
       period: "2024 – Present",
       description: [
-        "Contributing to the BMW project, focusing on system functions and automotive integration",
-        "Ensuring seamless functionality of automotive systems through embedded engineering and ECU development",
-        "Conducting system optimization, testing, and validation to meet BMW's stringent quality standards",
-        "Collaborating with cross-functional teams to deliver robust automotive solutions"
+        "Testing and validating BMW's infotainment systems, ensuring quality and reliability across software builds.",
+        "Tracking and managing defects through the full lifecycle using Jira, maintaining clear visibility across the team.",
+        "Built an internal automation tool that converts Jira data into structured HTML reports covering test executions, test cases, and defects.",
+        "Integrating AI and LLMs via Ollama locally to power smarter workflow automation within the team environment."
       ],
       type: "full-time"
     },
@@ -53,13 +53,13 @@ export default function ExperienceSection() {
   const getTypeColor = (type: string) => {
     switch (type) {
       case "full-time":
-        return "bg-green-100 text-green-800";
+        return "bg-green-500/20 text-green-400 border border-green-500/30";
       case "internship":
-        return "bg-blue-100 text-blue-800";
+        return "bg-blue-500/20 text-blue-400 border border-blue-500/30";
       case "freelance":
-        return "bg-purple-100 text-purple-800";
+        return "bg-purple-500/20 text-purple-400 border border-purple-500/30";
       default:
-        return "bg-gray-100 text-gray-800";
+        return "bg-muted text-muted-foreground border border-border";
     }
   };
 
@@ -77,12 +77,12 @@ export default function ExperienceSection() {
   };
 
   return (
-    <section id="experience" className="py-20 bg-white">
+    <section id="experience" className="py-20 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-portfolio-secondary mb-4">Professional Experience</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Professional Experience</h2>
           <div className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full"></div>
-          <p className="text-xl text-gray-600 mt-6 max-w-3xl mx-auto">
+          <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
             My journey in electronics engineering and embedded systems development
           </p>
         </div>
@@ -91,18 +91,18 @@ export default function ExperienceSection() {
           {experiences.map((exp, index) => (
             <div
               key={index}
-              className="bg-portfolio-neutral rounded-2xl p-8 hover-lift shadow-sm border border-gray-100"
+              className="bg-card rounded-2xl p-8 hover-lift shadow-sm border border-border"
             >
               <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2">
-                    <h3 className="text-2xl font-bold text-portfolio-secondary">{exp.title}</h3>
+                    <h3 className="text-2xl font-bold text-foreground">{exp.title}</h3>
                     <span className={`px-3 py-1 rounded-full text-sm font-medium ${getTypeColor(exp.type)}`}>
                       {getTypeLabel(exp.type)}
                     </span>
                   </div>
                   
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-gray-600 mb-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-muted-foreground mb-4">
                     <div className="flex items-center gap-2">
                       <Building className="h-4 w-4 text-portfolio-primary" />
                       <span className="font-medium">{exp.company}</span>
@@ -123,7 +123,7 @@ export default function ExperienceSection() {
                 {exp.description.map((desc, descIndex) => (
                   <div key={descIndex} className="flex items-start gap-3">
                     <div className="w-2 h-2 bg-portfolio-primary rounded-full mt-2 flex-shrink-0"></div>
-                    <p className="text-gray-600 leading-relaxed">{desc}</p>
+                    <p className="text-muted-foreground leading-relaxed">{desc}</p>
                   </div>
                 ))}
               </div>

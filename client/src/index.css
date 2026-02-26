@@ -5,39 +5,39 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 100%);
-  --foreground: hsl(222, 84%, 4.9%);
-  --muted: hsl(210, 40%, 98%);
-  --muted-foreground: hsl(215.4, 16.3%, 46.9%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(222, 84%, 4.9%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(222, 84%, 4.9%);
-  --border: hsl(214.3, 31.8%, 91.4%);
-  --input: hsl(214.3, 31.8%, 91.4%);
+  --background: hsl(222, 84%, 4.9%);
+  --foreground: hsl(210, 40%, 98%);
+  --muted: hsl(217, 32%, 17%);
+  --muted-foreground: hsl(215, 20%, 65%);
+  --popover: hsl(222, 84%, 4.9%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --card: hsl(217, 32%, 12%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217, 32%, 22%);
+  --input: hsl(217, 32%, 22%);
   --primary: hsl(221, 83%, 53%);
   --primary-foreground: hsl(210, 40%, 98%);
-  --secondary: hsl(210, 40%, 98%);
-  --secondary-foreground: hsl(222, 84%, 4.9%);
-  --accent: hsl(210, 40%, 98%);
-  --accent-foreground: hsl(222, 84%, 4.9%);
-  --destructive: hsl(0, 84.2%, 60.2%);
-  --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(222, 84%, 4.9%);
+  --secondary: hsl(217, 32%, 17%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --accent: hsl(217, 32%, 17%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(212, 72%, 59%);
   --radius: 0.5rem;
   --chart-1: hsl(12, 76%, 61%);
   --chart-2: hsl(173, 58%, 39%);
   --chart-3: hsl(197, 37%, 24%);
   --chart-4: hsl(43, 74%, 66%);
   --chart-5: hsl(27, 87%, 67%);
-  
-  /* Portfolio specific colors */
-  --portfolio-primary: hsl(221, 83%, 53%);
-  --portfolio-secondary: hsl(215, 28%, 17%);
+
+  /* Portfolio dark theme */
+  --portfolio-primary: hsl(217, 91%, 60%);
+  --portfolio-secondary: hsl(210, 40%, 98%);
   --portfolio-accent: hsl(38, 92%, 50%);
-  --portfolio-neutral: hsl(210, 40%, 98%);
-  --portfolio-gradient-start: hsl(225, 73%, 57%);
-  --portfolio-gradient-end: hsl(267, 57%, 78%);
+  --portfolio-neutral: hsl(217, 32%, 12%);
+  --portfolio-gradient-start: hsl(235, 55%, 35%);
+  --portfolio-gradient-end: hsl(260, 45%, 25%);
 }
 
 .dark {
@@ -87,7 +87,7 @@
 
   .hover-lift:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
   }
 
   .skill-bar {

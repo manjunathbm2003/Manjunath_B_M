@@ -49,12 +49,12 @@ export default function SkillsSection() {
   }, []);
 
   return (
-    <section id="skills" className="py-20 bg-white" ref={sectionRef}>
+    <section id="skills" className="py-20 bg-muted/30" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-portfolio-secondary mb-4">Skills & Expertise</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Skills & Expertise</h2>
           <div className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full"></div>
-          <p className="text-xl text-gray-600 mt-6 max-w-3xl mx-auto">
+          <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
             I work with a diverse set of technologies to bring ideas to life
           </p>
         </div>
@@ -62,15 +62,15 @@ export default function SkillsSection() {
         <div className="grid lg:grid-cols-2 gap-12 mb-16">
           {/* Technical Skills */}
           <div>
-            <h3 className="text-2xl font-semibold text-portfolio-secondary mb-8">Technical Skills</h3>
+            <h3 className="text-2xl font-semibold text-foreground mb-8">Technical Skills</h3>
             <div className="space-y-6">
               {technicalSkills.map((skill, index) => (
                 <div key={index}>
                   <div className="flex justify-between mb-2">
-                    <span className="font-medium text-portfolio-secondary">{skill.name}</span>
-                    <span className="text-gray-500">{skill.level}%</span>
+                    <span className="font-medium text-foreground">{skill.name}</span>
+                    <span className="text-muted-foreground">{skill.level}%</span>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-3">
+                  <div className="w-full bg-muted rounded-full h-3">
                     <div
                       className="skill-bar bg-portfolio-primary h-3 rounded-full"
                       style={{
@@ -85,17 +85,17 @@ export default function SkillsSection() {
 
           {/* Technologies */}
           <div>
-            <h3 className="text-2xl font-semibold text-portfolio-secondary mb-8">Technologies</h3>
+            <h3 className="text-2xl font-semibold text-foreground mb-8">Technologies</h3>
             <div className="grid grid-cols-3 gap-6">
               {technologies.map((tech, index) => (
                 <div
                   key={index}
-                  className="text-center group hover-lift bg-portfolio-neutral p-6 rounded-xl"
+                  className="text-center group hover-lift bg-card border border-border p-6 rounded-xl"
                 >
-                  <div className="w-16 h-16 mx-auto mb-4 bg-blue-50 rounded-xl flex items-center justify-center group-hover:bg-blue-100 transition-colors duration-300">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-muted rounded-xl flex items-center justify-center group-hover:bg-portfolio-primary/20 transition-colors duration-300">
                     <span className="text-3xl">{tech.icon}</span>
                   </div>
-                  <h4 className="font-semibold text-portfolio-secondary">{tech.name}</h4>
+                  <h4 className="font-semibold text-foreground">{tech.name}</h4>
                 </div>
               ))}
             </div>

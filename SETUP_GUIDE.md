@@ -61,7 +61,7 @@ portfolio/
 - [ ] Update technology tags
 
 ### 4. Images
-- [ ] Replace hero section photo
+- [ ] **Hero profile photo:** Add your photo as `client/public/images/profile.jpg` (square, e.g. 400×400 px). If missing, initials "MB" are shown.
 - [ ] Replace about section workspace image
 - [ ] Add project screenshots
 

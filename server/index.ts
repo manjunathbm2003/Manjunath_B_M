@@ -61,14 +61,7 @@ app.use((req, res, next) => {
   // It is the only port that is not firewalled.
   // ALWAYS serve the app on port 5000
   const port = 5000;
-  server.listen(
-    {
-      port,
-      host: "127.0.0.1", // ✅ CHANGED
-      reusePort: true,
-    },
-    () => {
-      log(`serving on http://127.0.0.1:${port}`);
-    });
-
+  server.listen(port, "127.0.0.1", () => {
+    log(`serving on http://127.0.0.1:${port}`);
   });
+})();

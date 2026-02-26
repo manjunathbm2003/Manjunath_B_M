@@ -1,7 +1,10 @@
+import { useState } from "react";
 import { ChevronDown, Download, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function HeroSection() {
+  const [profileImageError, setProfileImageError] = useState(false);
+
   const scrollToPortfolio = () => {
     const element = document.getElementById("portfolio");
     if (element) {
@@ -27,12 +30,17 @@ export default function HeroSection() {
         <div className="space-y-8">
           
           {/* Professional headshot */}
-          <div className="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-white/30 shadow-2xl">
-            <img
-              src="/images/profile.jpg"
-              alt="My Profile Photo"
-              className="w-48 h-48 rounded-full mx-auto border-4 border-white object-cover mt-4"
-            />
+          <div className="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-white/30 shadow-2xl bg-white/10 flex items-center justify-center">
+            {!profileImageError ? (
+              <img
+                src="/images/profile.jpg"
+                alt="Manjunath B M"
+                className="w-full h-full object-cover"
+                onError={() => setProfileImageError(true)}
+              />
+            ) : (
+              <span className="text-5xl font-bold text-white/90">MB</span>
+            )}
           </div>
 
           <div>
@@ -40,13 +48,10 @@ export default function HeroSection() {
               Manjunath B M
             </h1>
             <p className="text-xl md:text-2xl font-light mb-8 text-white/90">
-              Electronics Engineer & Embedded Systems Specialist
+             Infotainment Software Test Engineer @ BMW-LTTS | Building AI-Powered Automation Tools | Aspiring Embedded Product Engineer
             </p>
             <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed text-white/80">
-              Developing innovative embedded solutions and automotive systems
-              that drive technological advancement. Passionate about robotics,
-              IoT, and creating intelligent systems that solve real-world
-              problems.
+            I test automotive systems by day, build AI-powered tools to make work smarter, and spend the rest of my time working toward a world where I'm building the hardware itself.
             </p>
           </div>
 
@@ -61,7 +66,7 @@ export default function HeroSection() {
             <Button
               onClick={downloadResume}
               variant="outline"
-              className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-portfolio-primary transition-all duration-300"
+              className="bg-white text-portfolio-primary px-8 py-4 rounded-lg font-semibold hover:bg-white/90 transition-all duration-300 hover:scale-105 shadow-lg"
             >
               <Download className="mr-2 h-5 w-5" />
               Download Resume

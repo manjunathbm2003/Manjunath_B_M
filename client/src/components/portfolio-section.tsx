@@ -66,14 +66,14 @@ export default function PortfolioSection() {
   ];
 
   return (
-    <section id="portfolio" className="py-20 bg-portfolio-neutral">
+    <section id="portfolio" className="py-20 bg-muted/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-portfolio-secondary mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             Featured Projects
           </h2>
           <div className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full"></div>
-          <p className="text-xl text-gray-600 mt-6 max-w-3xl mx-auto">
+          <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
             A showcase of innovative embedded systems, robotics, and IoT projects
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function PortfolioSection() {
           {projects.map((project, index) => (
             <div
               key={index}
-              className="group relative bg-white rounded-2xl overflow-hidden shadow-lg hover-lift"
+              className="group relative bg-card rounded-2xl overflow-hidden shadow-lg border border-border hover-lift"
             >
               <div className="relative overflow-hidden">
                 <img
@@ -98,13 +98,13 @@ export default function PortfolioSection() {
                 </div>
               </div>
               <div className="p-8">
-                <h3 className="text-2xl font-bold text-portfolio-secondary mb-3">{project.title}</h3>
-                <p className="text-gray-600 mb-4 leading-relaxed">{project.description}</p>
+                <h3 className="text-2xl font-bold text-foreground mb-3">{project.title}</h3>
+                <p className="text-muted-foreground mb-4 leading-relaxed">{project.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.technologies.map((tech, techIndex) => (
                     <span
                       key={techIndex}
-                      className="px-3 py-1 bg-blue-50 text-portfolio-primary rounded-full text-sm font-medium"
+                      className="px-3 py-1 bg-portfolio-primary/20 text-portfolio-primary rounded-full text-sm font-medium border border-portfolio-primary/30"
                     >
                       {tech}
                     </span>
@@ -128,7 +128,7 @@ export default function PortfolioSection() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="flex items-center text-portfolio-secondary hover:text-portfolio-primary font-semibold p-0"
+                      className="flex items-center text-muted-foreground hover:text-portfolio-primary font-semibold p-0"
                       asChild
                     >
                       <a
