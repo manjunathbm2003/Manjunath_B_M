@@ -36,8 +36,9 @@
   --portfolio-secondary: hsl(210, 40%, 98%);
   --portfolio-accent: hsl(38, 92%, 50%);
   --portfolio-neutral: hsl(217, 32%, 12%);
-  --portfolio-gradient-start: hsl(235, 55%, 35%);
-  --portfolio-gradient-end: hsl(260, 45%, 25%);
+  /* Hero gradient – dark to match rest of site (was lighter) */
+  --portfolio-gradient-start: hsl(235, 50%, 16%);
+  --portfolio-gradient-end: hsl(260, 45%, 10%);
 }
 
 .dark {
@@ -90,6 +91,11 @@
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
   }
 
+  /* Section title underline – visible on dark (slight glow) */
+  .section-title-underline {
+    box-shadow: 0 0 12px hsl(217 91% 60% / 0.5);
+  }
+
   .skill-bar {
     transition: width 2s ease-in-out;
   }
@@ -100,6 +106,132 @@
 
   .project-overlay {
     transition: opacity 0.3s ease;
+  }
+
+  /* Electronics / automation theme animations */
+  @keyframes scan-line {
+    0% { transform: translateY(-100%); opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0.6; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 12px rgba(96, 165, 250, 0.35); opacity: 1; }
+    50% { box-shadow: 0 0 24px rgba(96, 165, 250, 0.6); opacity: 0.9; }
+  }
+
+  @keyframes circuit-trace {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  @keyframes data-stream {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes led-blink {
+    0%, 100% { opacity: 1; filter: brightness(1); }
+    50% { opacity: 0.85; filter: brightness(1.2); }
+  }
+
+  @keyframes calibrate-fill {
+    0% { width: 0; opacity: 0.8; }
+    100% { opacity: 1; }
+  }
+
+  /* STM32 / microcontroller style */
+  @keyframes led-status-1 {
+    0%, 33% { opacity: 1; box-shadow: 0 0 8px currentColor; }
+    34%, 100% { opacity: 0.35; box-shadow: none; }
+  }
+  @keyframes led-status-2 {
+    0%, 33% { opacity: 0.35; box-shadow: none; }
+    34%, 66% { opacity: 1; box-shadow: 0 0 8px currentColor; }
+    67%, 100% { opacity: 0.35; box-shadow: none; }
+  }
+  @keyframes led-status-3 {
+    0%, 66% { opacity: 0.35; box-shadow: none; }
+    67%, 100% { opacity: 1; box-shadow: 0 0 8px currentColor; }
+  }
+  @keyframes uart-stream {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100vw); }
+  }
+  @keyframes pcb-trace-draw {
+    0% { stroke-dashoffset: 120; }
+    100% { stroke-dashoffset: 0; }
+  }
+  @keyframes oscilloscope-line {
+    0%, 100% { opacity: 0.4; transform: translateY(0) scaleY(1); }
+    50% { opacity: 1; transform: translateY(-2px) scaleY(1.02); }
+  }
+  @keyframes serial-cursor {
+    0%, 45% { opacity: 1; }
+    50%, 95% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes scope-trace {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    25% { transform: translateY(-3px); opacity: 1; }
+    50% { transform: translateY(0); opacity: 0.8; }
+    75% { transform: translateY(2px); opacity: 1; }
+  }
+
+  .led-status-1 { animation: led-status-1 2.4s ease-in-out infinite; }
+  .led-status-2 { animation: led-status-2 2.4s ease-in-out infinite; }
+  .led-status-3 { animation: led-status-3 2.4s ease-in-out infinite; }
+  .animate-uart-stream {
+    animation: uart-stream 3s linear infinite;
+  }
+
+  .animate-scan-line {
+    animation: scan-line 4s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2.5s ease-in-out infinite;
+  }
+
+  .animate-led-blink {
+    animation: led-blink 2s ease-in-out infinite;
+  }
+  .animate-serial-cursor {
+    animation: serial-cursor 1.2s step-end infinite;
+  }
+  .animate-scope-trace {
+    animation: scope-trace 2.5s ease-in-out infinite;
+  }
+
+  .card-circuit-border {
+    position: relative;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .card-circuit-border:hover {
+    box-shadow: 0 0 0 1px hsl(217 91% 60% / 0.25), 0 8px 32px hsl(217 91% 60% / 0.12);
+  }
+
+  .card-circuit-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(90deg, transparent, var(--portfolio-primary), transparent, var(--portfolio-primary));
+    background-size: 200% 100%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .card-circuit-border:hover::before {
+    opacity: 0.95;
+    animation: circuit-trace 2s linear infinite;
   }
 
   .portfolio-primary {

@@ -1,3 +1,5 @@
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 import { ExternalLink, Github, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -65,24 +67,52 @@ export default function PortfolioSection() {
     },
   ];
 
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const container = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+    },
+  };
+  const cardItem = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
+
   return (
-    <section id="portfolio" className="py-20 bg-muted/30">
+    <section id="portfolio" className="py-20 bg-muted/30" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+        >
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             Featured Projects
           </h2>
-          <div className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full"></div>
+          <motion.div
+            className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full section-title-underline"
+            initial={{ scaleX: 0 }}
+            animate={isInView ? { scaleX: 1 } : {}}
+            transition={{ duration: 0.5 }}
+            style={{ transformOrigin: "center" }}
+          />
           <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
             A showcase of innovative embedded systems, robotics, and IoT projects
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+        <motion.div
+          className="grid md:grid-cols-2 xl:grid-cols-3 gap-8"
+          variants={container}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+        >
           {projects.map((project, index) => (
-            <div
+            <motion.div
               key={index}
-              className="group relative bg-card rounded-2xl overflow-hidden shadow-lg border border-border hover-lift"
+              variants={cardItem}
+              className="group relative bg-card rounded-2xl overflow-hidden shadow-lg border border-border hover-lift card-circuit-border"
             >
               <div className="relative overflow-hidden">
                 <img
@@ -143,15 +173,20 @@ export default function PortfolioSection() {
                   )}
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        <div className="text-center mt-12">
+        <motion.div
+          className="text-center mt-12"
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ delay: 0.5, duration: 0.4 }}
+        >
           <Button className="bg-portfolio-primary text-white px-8 py-4 rounded-lg font-semibold hover:bg-portfolio-primary/90 transition-all duration-300 hover:scale-105 shadow-lg">
             View All Projects
           </Button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

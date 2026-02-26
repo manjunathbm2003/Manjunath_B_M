@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 
 interface Skill {
   name: string;
@@ -48,24 +49,53 @@ export default function SkillsSection() {
     return () => observer.disconnect();
   }, []);
 
+  const headerInView = useInView(sectionRef, { once: true, margin: "-80px" });
+  const container = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.08, delayChildren: 0.15 },
+    },
+  };
+  const item = { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } };
+
   return (
     <section id="skills" className="py-20 bg-muted/30" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          animate={headerInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+        >
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Skills & Expertise</h2>
-          <div className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full"></div>
+          <motion.div
+            className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full section-title-underline"
+            initial={{ scaleX: 0 }}
+            animate={headerInView ? { scaleX: 1 } : {}}
+            transition={{ duration: 0.5 }}
+            style={{ transformOrigin: "center" }}
+          />
           <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
             I work with a diverse set of technologies to bring ideas to life
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12 mb-16">
-          {/* Technical Skills */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={headerInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
             <h3 className="text-2xl font-semibold text-foreground mb-8">Technical Skills</h3>
-            <div className="space-y-6">
+            <motion.div
+              className="space-y-6"
+              variants={container}
+              initial="hidden"
+              animate={headerInView ? "visible" : "hidden"}
+            >
               {technicalSkills.map((skill, index) => (
-                <div key={index}>
+                <motion.div key={index} variants={item}>
                   <div className="flex justify-between mb-2">
                     <span className="font-medium text-foreground">{skill.name}</span>
                     <span className="text-muted-foreground">{skill.level}%</span>
@@ -78,28 +108,37 @@ export default function SkillsSection() {
                       }}
                     />
                   </div>
-                </div>
+                </motion.div>
               ))}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
-          {/* Technologies */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={headerInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
             <h3 className="text-2xl font-semibold text-foreground mb-8">Technologies</h3>
-            <div className="grid grid-cols-3 gap-6">
+            <motion.div
+              className="grid grid-cols-3 gap-6"
+              variants={container}
+              initial="hidden"
+              animate={headerInView ? "visible" : "hidden"}
+            >
               {technologies.map((tech, index) => (
-                <div
+                <motion.div
                   key={index}
-                  className="text-center group hover-lift bg-card border border-border p-6 rounded-xl"
+                  variants={item}
+                  className="text-center group hover-lift bg-card border border-border p-6 rounded-xl card-circuit-border"
                 >
                   <div className="w-16 h-16 mx-auto mb-4 bg-muted rounded-xl flex items-center justify-center group-hover:bg-portfolio-primary/20 transition-colors duration-300">
                     <span className="text-3xl">{tech.icon}</span>
                   </div>
                   <h4 className="font-semibold text-foreground">{tech.name}</h4>
-                </div>
+                </motion.div>
               ))}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -1,3 +1,5 @@
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 import { Building, Calendar, MapPin } from "lucide-react";
 
 interface Experience {
@@ -76,22 +78,53 @@ export default function ExperienceSection() {
     }
   };
 
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const container = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+    },
+  };
+  const cardItem = {
+    hidden: { opacity: 0, y: 24 },
+    visible: { opacity: 1, y: 0 },
+  };
+
   return (
-    <section id="experience" className="py-20 bg-background">
+    <section id="experience" className="py-20 bg-background" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+        >
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Professional Experience</h2>
-          <div className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full"></div>
+          <motion.div
+            className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full section-title-underline"
+            initial={{ scaleX: 0 }}
+            animate={isInView ? { scaleX: 1 } : {}}
+            transition={{ duration: 0.5 }}
+            style={{ transformOrigin: "center" }}
+          />
           <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
             My journey in electronics engineering and embedded systems development
           </p>
-        </div>
+        </motion.div>
 
-        <div className="space-y-8">
+        <motion.div
+          className="space-y-8"
+          variants={container}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+        >
           {experiences.map((exp, index) => (
-            <div
+            <motion.div
               key={index}
-              className="bg-card rounded-2xl p-8 hover-lift shadow-sm border border-border"
+              variants={cardItem}
+              className="bg-card rounded-2xl p-8 hover-lift shadow-sm border border-border card-circuit-border"
             >
               <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
                 <div className="flex-1">
@@ -127,9 +160,9 @@ export default function ExperienceSection() {
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

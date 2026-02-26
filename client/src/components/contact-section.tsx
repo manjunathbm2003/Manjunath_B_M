@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { Mail, Phone, MapPin, Send, Linkedin, Github, Twitter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -85,20 +86,39 @@ export default function ContactSection() {
     { icon: Twitter, href: "#", label: "Twitter" },
   ];
 
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+
   return (
-    <section id="contact" className="py-20 bg-background">
+    <section id="contact" className="py-20 bg-background" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Let's Work Together</h2>
-          <div className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full"></div>
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+        >
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Let&apos;s Work Together</h2>
+          <motion.div
+            className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full section-title-underline"
+            initial={{ scaleX: 0 }}
+            animate={isInView ? { scaleX: 1 } : {}}
+            transition={{ duration: 0.5 }}
+            style={{ transformOrigin: "center" }}
+          />
           <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
-            Ready to bring your ideas to life? I'd love to hear about your project and discuss how we can collaborate.
+            Ready to bring your ideas to life? I&apos;d love to hear about your project and discuss how we can collaborate.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Information */}
-          <div className="space-y-8">
+          <motion.div
+            className="space-y-8"
+            initial={{ opacity: 0, x: -24 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
             <div>
               <h3 className="text-2xl font-semibold text-foreground mb-6">Get In Touch</h3>
               <p className="text-lg text-muted-foreground leading-relaxed mb-8">
@@ -136,10 +156,15 @@ export default function ContactSection() {
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Contact Form */}
-          <div className="bg-card border border-border p-8 rounded-2xl">
+          <motion.div
+            className="bg-card border border-border p-8 rounded-2xl card-circuit-border"
+            initial={{ opacity: 0, x: 24 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
@@ -215,7 +240,7 @@ export default function ContactSection() {
                 {isSubmitting ? "Sending..." : "Send Message"}
               </Button>
             </form>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

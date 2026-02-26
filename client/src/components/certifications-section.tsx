@@ -1,3 +1,5 @@
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 import { Award, Calendar, ExternalLink } from "lucide-react";
 
 interface Certification {
@@ -30,22 +32,50 @@ export default function CertificationsSection() {
     }
   ];
 
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const container = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+    },
+  };
+  const cardItem = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
+
   return (
-    <section id="certifications" className="py-20 bg-background">
+    <section id="certifications" className="py-20 bg-background" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+        >
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Certifications</h2>
-          <div className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full"></div>
+          <motion.div
+            className="w-24 h-1 bg-portfolio-primary mx-auto rounded-full section-title-underline"
+            initial={{ scaleX: 0 }}
+            animate={isInView ? { scaleX: 1 } : {}}
+            transition={{ duration: 0.5 }}
+            style={{ transformOrigin: "center" }}
+          />
           <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
             Continuous learning and professional development in emerging technologies
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          variants={container}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+        >
           {certifications.map((cert, index) => (
-            <div
+            <motion.div
               key={index}
-              className="bg-card rounded-2xl p-6 hover-lift shadow-sm border border-border group"
+              variants={cardItem}
+              className="bg-card rounded-2xl p-6 hover-lift shadow-sm border border-border card-circuit-border group"
             >
               <div className="flex items-start justify-between mb-4">
                 <div className="w-12 h-12 bg-portfolio-primary/20 rounded-xl flex items-center justify-center group-hover:bg-portfolio-primary/30 transition-colors duration-300">
@@ -74,9 +104,9 @@ export default function CertificationsSection() {
                   {cert.description}
                 </p>
               )}
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
