@@ -80,23 +80,39 @@ export default function AboutSection() {
           </div>
           
           <motion.div
-            className="flex justify-center"
+            className="flex justify-center lg:justify-end"
             variants={{ initial: { opacity: 0, scale: 0.96 }, animate: { opacity: 1, scale: 1 } }}
           >
-            <div className="relative">
-              <img
-                src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400"
-                alt="Arduino microcontroller with code on screen showing embedded programming development"
-                className="rounded-2xl shadow-2xl w-full max-w-lg h-auto"
-              />
-              {/* STM32-style status LEDs on "board" corner */}
-              <div className="absolute -top-1 -right-1 flex gap-1 rounded-lg bg-black/70 px-2 py-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 led-status-1 text-emerald-400" />
-                <span className="w-1.5 h-1.5 rounded-full bg-portfolio-primary led-status-2 text-portfolio-primary" />
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 led-status-3 text-amber-400" />
-              </div>
-              <div className="absolute -bottom-6 -right-6 bg-portfolio-primary text-primary-foreground p-4 rounded-xl shadow-lg animate-pulse-glow">
-                <Code className="h-8 w-8" />
+            <div className="relative w-full max-w-lg">
+              <div
+                className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-2xl card-circuit-border aspect-[4/3] flex flex-col items-center justify-center px-8 py-10"
+                role="region"
+                aria-label="Summary of professional focus"
+              >
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-[0.06]"
+                  style={{
+                    backgroundImage: `linear-gradient(hsl(217 32% 40%) 1px, transparent 1px),
+                      linear-gradient(90deg, hsl(217 32% 40%) 1px, transparent 1px)`,
+                    backgroundSize: "24px 24px",
+                  }}
+                />
+                <div className="absolute top-4 right-4 flex gap-1.5 rounded-lg bg-black/60 px-2.5 py-1.5 backdrop-blur-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 led-status-1" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-portfolio-primary led-status-2" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-400 led-status-3" />
+                </div>
+                <div className="relative flex flex-col items-center text-center">
+                  <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-portfolio-primary/15 text-portfolio-primary ring-1 ring-portfolio-primary/25">
+                    <Code className="h-8 w-8" aria-hidden />
+                  </div>
+                  <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+                    Focus areas
+                  </p>
+                  <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-foreground/90">
+                    Embedded systems · AI and LLMs · Automotive · Tools & automation
+                  </p>
+                </div>
               </div>
             </div>
           </motion.div>

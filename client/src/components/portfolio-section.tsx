@@ -1,16 +1,120 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { ExternalLink, Github, Smartphone } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import {
+  Activity,
+  Bot,
+  Camera,
+  Droplets,
+  ExternalLink,
+  Flame,
+  Github,
+  Hand,
+  LockKeyhole,
+  Package,
+  ScanFace,
+  Smartphone,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+type ProjectVisualId =
+  | "smart-hand-gloves"
+  | "autonomous-delivery-robot"
+  | "smart-access-esp32-cam"
+  | "fire-fighting-robot"
+  | "face-detection-opencv";
 
 interface Project {
   title: string;
   description: string;
-  image: string;
+  visualId: ProjectVisualId;
   technologies: string[];
   demoLink?: string;
   codeLink?: string;
   type: "web" | "mobile";
+}
+
+const PROJECT_VISUALS: Record<
+  ProjectVisualId,
+  {
+    primary: LucideIcon;
+    secondary?: LucideIcon;
+    panel: string;
+    primaryClass: string;
+    secondaryClass?: string;
+  }
+> = {
+  "smart-hand-gloves": {
+    primary: Hand,
+    secondary: Activity,
+    panel: "bg-gradient-to-br from-emerald-950/95 via-card to-teal-950/40",
+    primaryClass: "text-emerald-300",
+    secondaryClass: "text-teal-200/80",
+  },
+  "autonomous-delivery-robot": {
+    primary: Package,
+    secondary: Bot,
+    panel: "bg-gradient-to-br from-slate-900 via-blue-950/70 to-card",
+    primaryClass: "text-sky-300",
+    secondaryClass: "text-blue-200/85",
+  },
+  "smart-access-esp32-cam": {
+    primary: LockKeyhole,
+    secondary: Camera,
+    panel: "bg-gradient-to-br from-violet-950/90 via-card to-slate-900",
+    primaryClass: "text-violet-300",
+    secondaryClass: "text-fuchsia-200/80",
+  },
+  "fire-fighting-robot": {
+    primary: Flame,
+    secondary: Droplets,
+    panel: "bg-gradient-to-br from-orange-950/80 via-card to-red-950/60",
+    primaryClass: "text-orange-300",
+    secondaryClass: "text-sky-200/85",
+  },
+  "face-detection-opencv": {
+    primary: ScanFace,
+    panel: "bg-gradient-to-br from-cyan-950/85 via-card to-slate-900",
+    primaryClass: "text-cyan-300",
+  },
+};
+
+function ProjectFeaturedVisual({ id, title }: { id: ProjectVisualId; title: string }) {
+  const v = PROJECT_VISUALS[id];
+  const Primary = v.primary;
+  const Secondary = v.secondary;
+
+  return (
+    <div
+      className={cn("relative h-48 w-full sm:h-64", v.panel)}
+      role="img"
+      aria-label={`Illustration for ${title}`}
+    >
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.08]"
+        style={{
+          backgroundImage: `linear-gradient(hsl(217 32% 55%) 1px, transparent 1px),
+            linear-gradient(90deg, hsl(217 32% 55%) 1px, transparent 1px)`,
+          backgroundSize: "22px 22px",
+        }}
+      />
+      <div className="relative flex h-full items-center justify-center gap-5 sm:gap-8 px-6">
+        <Primary
+          className={cn("h-16 w-16 shrink-0 sm:h-[4.5rem] sm:w-[4.5rem]", v.primaryClass)}
+          strokeWidth={1.15}
+          aria-hidden
+        />
+        {Secondary ? (
+          <Secondary
+            className={cn("h-12 w-12 shrink-0 sm:h-14 sm:w-14", v.secondaryClass)}
+            strokeWidth={1.15}
+            aria-hidden
+          />
+        ) : null}
+      </div>
+    </div>
+  );
 }
 
 export default function PortfolioSection() {
@@ -19,8 +123,7 @@ export default function PortfolioSection() {
       title: "Smart Hand Gloves",
       description:
         "Designed for paralyzed individuals, these gloves convert hand signs into commands using MPU6050 accelerometer and gyroscope with microcontrollers for real-time motion analysis.",
-      image:
-        "https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500",
+      visualId: "smart-hand-gloves",
       technologies: ["Arduino", "MPU6050", "Embedded C", "Sensors"],
       codeLink: "https://github.com/manjunathbm2003/Embedded/tree/main/IoT%20based%20Hand%20Gloves", // Add your GitHub link here
       type: "web",
@@ -29,8 +132,7 @@ export default function PortfolioSection() {
       title: "Autonomous Delivery Robot",
       description:
         "A robot prototype capable of delivering packages without human intervention, equipped with sensors and navigation algorithms for autonomous navigation and obstacle avoidance.",
-      image:
-        "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500",
+      visualId: "autonomous-delivery-robot",
       technologies: ["ROS", "Python", "Sensors", "Navigation"],
       codeLink: "", // Add your GitHub link here
       type: "mobile",
@@ -39,8 +141,7 @@ export default function PortfolioSection() {
       title: "Smart Access System using ESP32 Cam",
       description:
         "An access control system using ESP32 Cam that unlocks when an authorized face is detected, utilizing facial recognition technology for enhanced security.",
-      image:
-        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500",
+      visualId: "smart-access-esp32-cam",
       technologies: ["ESP32", "OpenCV", "Face Recognition", "Embedded C"],
       codeLink: "", // Add your GitHub link here
       type: "web",
@@ -49,8 +150,7 @@ export default function PortfolioSection() {
       title: "Fire Fighting Robot",
       description:
         "A robot prototype that detects fire within a specific range and sprays water to extinguish it, equipped with flame sensors and water pump for autonomous fire suppression.",
-      image:
-        "https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500",
+      visualId: "fire-fighting-robot",
       technologies: ["Arduino", "Flame Sensors", "Water Pump", "Robotics"],
       codeLink: "https://github.com/manjunathbm2003/Embedded/tree/main/Fire_Fighting_Robot", // Add your GitHub link here
       type: "web",
@@ -59,8 +159,7 @@ export default function PortfolioSection() {
       title: "Face Detection using OpenCV",
       description:
         "A Python project using OpenCV to detect human faces with computer vision techniques for real-time face identification and tracking, applicable in security and surveillance.",
-      image:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500",
+      visualId: "face-detection-opencv",
       technologies: ["Python", "OpenCV", "Computer Vision", "Machine Learning"],
       codeLink: "", // Add your GitHub link here
       type: "web",
@@ -115,11 +214,9 @@ export default function PortfolioSection() {
               className="group relative bg-card rounded-2xl overflow-hidden shadow-lg border border-border hover-lift card-circuit-border"
             >
               <div className="relative overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={`${project.title} interface`}
-                  className="w-full h-48 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+                <div className="origin-center transition-transform duration-300 group-hover:scale-105">
+                  <ProjectFeaturedVisual id={project.visualId} title={project.title} />
+                </div>
                 <div className="project-overlay absolute inset-0 bg-portfolio-primary/90 opacity-0 group-hover:opacity-100 flex items-center justify-center">
                   <div className="text-center text-white">
                     <ExternalLink className="h-12 w-12 mx-auto mb-4" />

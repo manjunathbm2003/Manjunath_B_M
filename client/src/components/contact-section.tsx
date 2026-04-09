@@ -37,14 +37,23 @@ export default function ContactSection() {
     setIsSubmitting(true);
 
     try {
-      // Simulate form submission
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as { message?: string };
+
+      if (!response.ok) {
+        throw new Error(data.message || "Request failed");
+      }
+
       toast({
         title: "Message sent successfully!",
         description: "Thank you for your message. I'll get back to you soon.",
       });
-      
+
       setFormData({
         name: "",
         email: "",
@@ -52,9 +61,11 @@ export default function ContactSection() {
         message: "",
       });
     } catch (error) {
+      const description =
+        error instanceof Error ? error.message : "Please try again later.";
       toast({
         title: "Error sending message",
-        description: "Please try again later.",
+        description,
         variant: "destructive",
       });
     } finally {

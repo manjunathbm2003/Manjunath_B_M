@@ -1,42 +1,68 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import { isMailConfigured, sendContactMail } from "./sendContactMail";
+
+const MAX = { name: 120, email: 254, subject: 200, message: 8000 };
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Contact form endpoint
+  // Contact form → email to CONTACT_INBOX (e.g. your Gmail) when SMTP_* env is set
   app.post("/api/contact", async (req, res) => {
     try {
-      const { name, email, subject, message } = req.body;
-      
-      // Validate required fields
+      const name = String(req.body?.name ?? "").trim();
+      const email = String(req.body?.email ?? "").trim();
+      const subject = String(req.body?.subject ?? "").trim();
+      const message = String(req.body?.message ?? "").trim();
+
       if (!name || !email || !subject || !message) {
-        return res.status(400).json({ 
-          message: "All fields are required" 
+        return res.status(400).json({
+          message: "All fields are required",
         });
       }
-      
-      // Validate email format
+
+      if (
+        name.length > MAX.name ||
+        email.length > MAX.email ||
+        subject.length > MAX.subject ||
+        message.length > MAX.message
+      ) {
+        return res.status(400).json({
+          message: "One or more fields are too long",
+        });
+      }
+
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
-        return res.status(400).json({ 
-          message: "Invalid email format" 
+        return res.status(400).json({
+          message: "Invalid email format",
         });
       }
-      
-      console.log("Contact form submission:", {
-        name,
-        email,
-        subject,
-        message,
-        timestamp: new Date().toISOString(),
+
+      if (!isMailConfigured()) {
+        console.warn(
+          "Contact form: SMTP_USER / SMTP_PASS not set — configure .env to receive emails.",
+        );
+        return res.status(503).json({
+          message:
+            "Contact email is not configured on the server yet. Please email directly or try again later.",
+        });
+      }
+
+      await sendContactMail({ fromName: name, fromEmail: email, subject, message });
+
+      res.status(200).json({
+        message: "Message sent successfully",
       });
-      
-      res.status(200).json({ 
-        message: "Message sent successfully" 
-      });
-    } catch (error) {
-      console.error("Contact form error:", error);
-      res.status(500).json({ 
-        message: "Internal server error" 
+    } catch (error: unknown) {
+      const err = error as Error;
+      if (err.message === "EMAIL_NOT_CONFIGURED") {
+        return res.status(503).json({
+          message:
+            "Contact email is not configured on the server yet. Please email directly or try again later.",
+        });
+      }
+      console.error("Contact form / mail error:", error);
+      res.status(500).json({
+        message: "Could not send your message. Please try again later or use the email address on this page.",
       });
     }
   });

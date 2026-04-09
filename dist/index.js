@@ -1,15 +1,77 @@
 // server/index.ts
+import "dotenv/config";
 import express2 from "express";
 
 // server/routes.ts
 import { createServer } from "http";
+
+// server/sendContactMail.ts
+import nodemailer from "nodemailer";
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function isMailConfigured() {
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS?.trim();
+  const to = (process.env.CONTACT_INBOX || user)?.trim();
+  return Boolean(user && pass && to);
+}
+async function sendContactMail(opts) {
+  const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
+  const port = Number(process.env.SMTP_PORT || "587");
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS?.trim();
+  const to = (process.env.CONTACT_INBOX || user)?.trim();
+  if (!user || !pass || !to) {
+    throw new Error("EMAIL_NOT_CONFIGURED");
+  }
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass }
+  });
+  const text = [
+    `Name: ${opts.fromName}`,
+    `Reply-To: ${opts.fromEmail}`,
+    `Subject: ${opts.subject}`,
+    "",
+    opts.message
+  ].join("\n");
+  const html = `
+    <p><strong>Name:</strong> ${escapeHtml(opts.fromName)}</p>
+    <p><strong>Reply-To:</strong> <a href="mailto:${escapeHtml(opts.fromEmail)}">${escapeHtml(opts.fromEmail)}</a></p>
+    <p><strong>Subject:</strong> ${escapeHtml(opts.subject)}</p>
+    <hr />
+    <pre style="white-space:pre-wrap;font-family:system-ui,sans-serif;font-size:14px">${escapeHtml(opts.message)}</pre>
+  `;
+  await transporter.sendMail({
+    from: `Portfolio site <${user}>`,
+    to,
+    replyTo: opts.fromEmail,
+    subject: `[Portfolio] ${opts.subject} (from ${opts.fromName})`,
+    text,
+    html
+  });
+}
+
+// server/routes.ts
+var MAX = { name: 120, email: 254, subject: 200, message: 8e3 };
 async function registerRoutes(app2) {
   app2.post("/api/contact", async (req, res) => {
     try {
-      const { name, email, subject, message } = req.body;
+      const name = String(req.body?.name ?? "").trim();
+      const email = String(req.body?.email ?? "").trim();
+      const subject = String(req.body?.subject ?? "").trim();
+      const message = String(req.body?.message ?? "").trim();
       if (!name || !email || !subject || !message) {
         return res.status(400).json({
           message: "All fields are required"
+        });
+      }
+      if (name.length > MAX.name || email.length > MAX.email || subject.length > MAX.subject || message.length > MAX.message) {
+        return res.status(400).json({
+          message: "One or more fields are too long"
         });
       }
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -18,20 +80,28 @@ async function registerRoutes(app2) {
           message: "Invalid email format"
         });
       }
-      console.log("Contact form submission:", {
-        name,
-        email,
-        subject,
-        message,
-        timestamp: (/* @__PURE__ */ new Date()).toISOString()
-      });
+      if (!isMailConfigured()) {
+        console.warn(
+          "Contact form: SMTP_USER / SMTP_PASS not set \u2014 configure .env to receive emails."
+        );
+        return res.status(503).json({
+          message: "Contact email is not configured on the server yet. Please email directly or try again later."
+        });
+      }
+      await sendContactMail({ fromName: name, fromEmail: email, subject, message });
       res.status(200).json({
         message: "Message sent successfully"
       });
     } catch (error) {
-      console.error("Contact form error:", error);
+      const err = error;
+      if (err.message === "EMAIL_NOT_CONFIGURED") {
+        return res.status(503).json({
+          message: "Contact email is not configured on the server yet. Please email directly or try again later."
+        });
+      }
+      console.error("Contact form / mail error:", error);
       res.status(500).json({
-        message: "Internal server error"
+        message: "Could not send your message. Please try again later or use the email address on this page."
       });
     }
   });

@@ -1,53 +1,36 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
-interface Skill {
-  name: string;
-  level: number;
-}
-
-interface Technology {
-  name: string;
-  icon: string;
+interface SkillCategory {
+  title: string;
+  description: string;
+  items: string[];
 }
 
 export default function SkillsSection() {
-  const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  const technicalSkills: Skill[] = [
-    { name: "Embedded C Programming", level: 90 },
-    { name: "Python", level: 85 },
-    { name: "Microcontrollers (Arduino/ESP32/STM32)", level: 95 },
-    { name: "Communication Protocols (SPI/I2C/UART/CAN)", level: 88 },
-    { name: "Automotive Systems & ECU Development", level: 80 },
+  const skillCategories: SkillCategory[] = [
+    {
+      title: "Embedded & firmware",
+      description: "Bare-metal and microcontroller work, from bring-up to stable field behavior.",
+      items: [
+        "Embedded C",
+        "Microcontrollers (Arduino, ESP32, STM32)",
+        "Peripherals & buses: SPI, I2C, UART, CAN",
+      ],
+    },
+    {
+      title: "Software & integration",
+      description: "Scripting, tooling, and tying hardware into larger systems.",
+      items: ["Python", "ROS / RTOS", "Linux SBCs (e.g. Raspberry Pi)"],
+    },
+    {
+      title: "Automotive & ECUs",
+      description: "Embedded practice in vehicle and control-unit contexts.",
+      items: ["Automotive systems familiarity", "ECU-oriented development workflows"],
+    },
   ];
-
-  const technologies: Technology[] = [
-    { name: "Arduino", icon: "🔧" },
-    { name: "ESP32", icon: "📡" },
-    { name: "Python", icon: "🐍" },
-    { name: "Raspberry Pi", icon: "🍓" },
-    { name: "STM32", icon: "💾" },
-    { name: "ROS/RTOS", icon: "🤖" },
-  ];
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.5, rootMargin: "0px 0px -100px 0px" }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
 
   const headerInView = useInView(sectionRef, { once: true, margin: "-80px" });
   const container = {
@@ -77,69 +60,38 @@ export default function SkillsSection() {
             style={{ transformOrigin: "center" }}
           />
           <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
-            I work with a diverse set of technologies to bring ideas to life
+            How I apply engineering work—grouped by focus, not ranked scores
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 mb-16">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={headerInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <h3 className="text-2xl font-semibold text-foreground mb-8">Technical Skills</h3>
-            <motion.div
-              className="space-y-6"
-              variants={container}
-              initial="hidden"
-              animate={headerInView ? "visible" : "hidden"}
+        <motion.div
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+          variants={container}
+          initial="hidden"
+          animate={headerInView ? "visible" : "hidden"}
+        >
+          {skillCategories.map((category, index) => (
+            <motion.article
+              key={index}
+              variants={item}
+              className="bg-card border border-border rounded-xl p-6 sm:p-8 card-circuit-border flex flex-col hover-lift"
             >
-              {technicalSkills.map((skill, index) => (
-                <motion.div key={index} variants={item}>
-                  <div className="flex justify-between mb-2">
-                    <span className="font-medium text-foreground">{skill.name}</span>
-                    <span className="text-muted-foreground">{skill.level}%</span>
-                  </div>
-                  <div className="w-full bg-muted rounded-full h-3">
-                    <div
-                      className="skill-bar bg-portfolio-primary h-3 rounded-full"
-                      style={{
-                        width: isVisible ? `${skill.level}%` : "0%",
-                      }}
+              <h3 className="text-xl font-semibold text-foreground mb-2">{category.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-5">{category.description}</p>
+              <ul className="space-y-3 mt-auto">
+                {category.items.map((line, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm text-foreground/90 leading-relaxed">
+                    <span
+                      className="w-2 h-2 bg-portfolio-primary rounded-full mt-1.5 flex-shrink-0"
+                      aria-hidden
                     />
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={headerInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <h3 className="text-2xl font-semibold text-foreground mb-8">Technologies</h3>
-            <motion.div
-              className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6"
-              variants={container}
-              initial="hidden"
-              animate={headerInView ? "visible" : "hidden"}
-            >
-              {technologies.map((tech, index) => (
-                <motion.div
-                  key={index}
-                  variants={item}
-                  className="text-center group hover-lift bg-card border border-border p-4 sm:p-6 rounded-xl card-circuit-border min-h-[100px] sm:min-h-0 flex flex-col items-center justify-center"
-                >
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-2 sm:mb-4 bg-muted rounded-xl flex items-center justify-center group-hover:bg-portfolio-primary/20 transition-colors duration-300 flex-shrink-0">
-                    <span className="text-2xl sm:text-3xl">{tech.icon}</span>
-                  </div>
-                  <h4 className="font-semibold text-foreground text-sm sm:text-base">{tech.name}</h4>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
-        </div>
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.article>
+          ))}
+        </motion.div>
       </div>
     </section>
   );
