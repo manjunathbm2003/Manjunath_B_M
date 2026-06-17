@@ -19,34 +19,34 @@ export default function ExperienceSection() {
       location: "India",
       period: "2024 – Present",
       description: [
-        "Testing and validating BMW's infotainment systems, ensuring quality and reliability across software builds.",
-        "Tracking and managing defects through the full lifecycle using Jira, maintaining clear visibility across the team.",
-        "Built an internal automation tool that converts Jira data into structured HTML reports covering test executions, test cases, and defects.",
-        "Integrating AI and LLMs via Ollama locally to power smarter workflow automation within the team environment."
+        "Built a data-driven analysis & planning tool integrating JIRA API, Excel, and an Ollama LLM backend for natural language Q&A over project data.",
+        "Designed an intent classification system — mapping prompts to dedicated processing functions for precise, structured responses without hallucination.",
+        "Implemented multi-turn context memory (2–3 prior prompts) and an LLM-powered JIRA ticket summariser for concise, readable outputs.",
+        "Developed a log-processing automation script that reads read-before/read-after log files across iterations and exports structured results to Excel.",
+        "Contributed to BMW automotive systems integration — ECU development, system optimisation, and compliance testing to BMW quality standards.",
+        "Promoted from Associate Engineer to Engineer while delivering production-grade AI tools that reduced manual effort across the team.",
       ],
       type: "full-time"
     },
     {
-      title: "Robotics Intern",
+      title: "Intern",
       company: "Yolabs",
       location: "India",
       period: "April 2024 – June 2024",
       description: [
-        "Worked on various robotics projects, gaining hands-on experience in ROS and RTOS",
-        "Assisted in the development and testing of robotic systems for real-world applications",
-        "Contributed to embedded systems programming and hardware-software integration"
+        "Worked on robotics projects using ROS and RTOS.",
+        "Assisted in development and testing of robotic systems for real-world applications.",
       ],
       type: "internship"
     },
     {
-      title: "Electronics Project Freelancer",
+      title: "Freelancer – Electronics Projects",
       company: "Independent",
       location: "Remote",
       period: "2022 – 2024",
       description: [
-        "Completed 15+ electronics projects, including microcontroller-based systems and IoT applications",
-        "Developed expertise in hardware-software integration, debugging, and prototyping",
-        "Worked with various clients on embedded systems solutions and automation projects"
+        "Completed 15+ electronics projects including microcontroller-based systems and IoT applications.",
+        "Developed expertise in hardware-software integration, debugging, and prototyping.",
       ],
       type: "freelance"
     }
@@ -110,7 +110,7 @@ export default function ExperienceSection() {
             style={{ transformOrigin: "center" }}
           />
           <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
-            My journey in electronics engineering and embedded systems development
+            Automotive ECU engineering, AI/LLM tooling, and embedded systems — from validation to production automation
           </p>
         </motion.div>
 

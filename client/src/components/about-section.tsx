@@ -66,7 +66,7 @@ export default function AboutSection() {
               </div>
               <div>
                 <h4 className="font-semibold text-foreground mb-2">Experience</h4>
-                <p className="text-muted-foreground">1.5+ Years</p>
+                <p className="text-muted-foreground">2+ Years</p>
               </div>
               <div>
                 <h4 className="font-semibold text-foreground mb-2">Education</h4>
@@ -74,7 +74,7 @@ export default function AboutSection() {
               </div>
               <div>
                 <h4 className="font-semibold text-foreground mb-2">Specialization</h4>
-                <p className="text-muted-foreground">Embedded Systems, Robotics, Automotive Systems, AI and LLMs, Process Automation</p>
+                <p className="text-muted-foreground">Data, AI & Automation · Embedded · Automotive ECUs</p>
               </div>
             </div>
           </div>
@@ -110,7 +110,7 @@ export default function AboutSection() {
                     Focus areas
                   </p>
                   <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-foreground/90">
-                    Embedded systems · AI and LLMs · Automotive · Tools & automation
+                    Embedded · AI & LLMs · Automotive · Data & automation
                   </p>
                 </div>
               </div>

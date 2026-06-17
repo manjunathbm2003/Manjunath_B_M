@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown, Download, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import resumePdf from "@assets/Manjunath Resume Updated.pdf?url";
 
 const container = {
   hidden: { opacity: 0 },
@@ -29,7 +30,7 @@ export default function HeroSection() {
 
   const downloadResume = () => {
     const link = document.createElement("a");
-    link.href = "/resume.pdf";
+    link.href = resumePdf;
     link.download = "Manjunath_BM_Resume.pdf";
     link.click();
   };
@@ -104,7 +105,7 @@ export default function HeroSection() {
               Manjunath B M
             </h1>
             <p className="text-base sm:text-xl md:text-2xl font-light mb-4 sm:mb-8 text-white/90 px-0 sm:px-2">
-              Infotainment Software Test Engineer @ BMW-LTTS | Building AI-Powered Automation Tools | Aspiring Embedded Product Engineer
+              Engineer – Data, AI & Automation @ L&T Technology Services | BMW Automotive & Internal AI Tooling
             </p>
             <p className="text-sm sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed text-white/80 px-0">
               I test automotive systems by day, build AI-powered tools to make work smarter, and spend the rest of my time working toward a world where I'm building the hardware itself.

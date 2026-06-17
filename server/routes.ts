@@ -1,6 +1,14 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import path from "path";
 import { isMailConfigured, sendContactMail } from "./sendContactMail";
+
+const RESUME_PATH = path.resolve(
+  import.meta.dirname,
+  "..",
+  "attached_assets",
+  "Manjunath Resume Updated.pdf",
+);
 
 const MAX = { name: 120, email: 254, subject: 200, message: 8000 };
 
@@ -68,13 +76,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Resume download endpoint
-  app.get("/api/resume", (req, res) => {
-    // In a real application, this would serve the actual resume file
-    // For now, we'll just return a message
-    res.status(200).json({ 
-      message: "Resume download would be triggered here",
-      downloadUrl: "/resume.pdf" 
-    });
+  app.get("/api/resume", (_req, res) => {
+    res.download(RESUME_PATH, "Manjunath_BM_Resume.pdf");
   });
 
   const httpServer = createServer(app);

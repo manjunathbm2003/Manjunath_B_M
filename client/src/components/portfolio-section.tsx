@@ -5,24 +5,28 @@ import {
   Activity,
   Bot,
   Camera,
-  Droplets,
+  Code,
   ExternalLink,
-  Flame,
+  FileSpreadsheet,
   Github,
+  Globe,
   Hand,
   LockKeyhole,
   Package,
   ScanFace,
-  Smartphone,
+  ScrollText,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type ProjectVisualId =
+  | "jira-ai-analysis-tool"
+  | "log-automation-script"
+  | "personal-portfolio-website"
   | "smart-hand-gloves"
   | "autonomous-delivery-robot"
   | "smart-access-esp32-cam"
-  | "fire-fighting-robot"
   | "face-detection-opencv";
 
 interface Project {
@@ -45,6 +49,27 @@ const PROJECT_VISUALS: Record<
     secondaryClass?: string;
   }
 > = {
+  "jira-ai-analysis-tool": {
+    primary: Bot,
+    secondary: Sparkles,
+    panel: "bg-gradient-to-br from-indigo-950/95 via-card to-violet-950/50",
+    primaryClass: "text-indigo-300",
+    secondaryClass: "text-violet-200/85",
+  },
+  "log-automation-script": {
+    primary: FileSpreadsheet,
+    secondary: ScrollText,
+    panel: "bg-gradient-to-br from-amber-950/80 via-card to-orange-950/50",
+    primaryClass: "text-amber-300",
+    secondaryClass: "text-orange-200/85",
+  },
+  "personal-portfolio-website": {
+    primary: Globe,
+    secondary: Code,
+    panel: "bg-gradient-to-br from-blue-950/90 via-card to-slate-900",
+    primaryClass: "text-blue-300",
+    secondaryClass: "text-sky-200/85",
+  },
   "smart-hand-gloves": {
     primary: Hand,
     secondary: Activity,
@@ -65,13 +90,6 @@ const PROJECT_VISUALS: Record<
     panel: "bg-gradient-to-br from-violet-950/90 via-card to-slate-900",
     primaryClass: "text-violet-300",
     secondaryClass: "text-fuchsia-200/80",
-  },
-  "fire-fighting-robot": {
-    primary: Flame,
-    secondary: Droplets,
-    panel: "bg-gradient-to-br from-orange-950/80 via-card to-red-950/60",
-    primaryClass: "text-orange-300",
-    secondaryClass: "text-sky-200/85",
   },
   "face-detection-opencv": {
     primary: ScanFace,
@@ -120,48 +138,61 @@ function ProjectFeaturedVisual({ id, title }: { id: ProjectVisualId; title: stri
 export default function PortfolioSection() {
   const projects: Project[] = [
     {
+      title: "JIRA-Based AI Analysis Tool",
+      description:
+        "End-to-end NLP pipeline with intent detection, function dispatch, LLM summarisation, and follow-up suggestions — plus multi-turn context memory across 2–3 prompts. Reduced manual data gathering and became a go-to internal tool for project planning Q&A.",
+      visualId: "jira-ai-analysis-tool",
+      technologies: ["Python", "JIRA API", "Excel", "Ollama"],
+      type: "web",
+    },
+    {
+      title: "Log Automation Script",
+      description:
+        "Parses read-before and read-after log files across many test iterations and auto-populates Excel with relevant entries, replacing tedious manual log review and significantly cutting analysis effort.",
+      visualId: "log-automation-script",
+      technologies: ["Python", "openpyxl", "Log parsing"],
+      type: "web",
+    },
+    {
+      title: "Personal Portfolio Website",
+      description:
+        "Built and deployed a personal portfolio entirely using Cursor IDE (AI-assisted coding) and hosted live on Vercel — demonstrating ability to ship a complete web project end to end outside of work.",
+      visualId: "personal-portfolio-website",
+      technologies: ["Cursor IDE", "React", "Vercel"],
+      demoLink: "https://manjunath-b-m.vercel.app",
+      type: "web",
+    },
+    {
       title: "Smart Hand Gloves",
       description:
-        "Designed for paralyzed individuals, these gloves convert hand signs into commands using MPU6050 accelerometer and gyroscope with microcontrollers for real-time motion analysis.",
+        "Gloves for paralysed individuals that convert hand gestures into commands via real-time motion analysis using an MPU6050 accelerometer and gyroscope with microcontrollers.",
       visualId: "smart-hand-gloves",
-      technologies: ["Arduino", "MPU6050", "Embedded C", "Sensors"],
-      codeLink: "https://github.com/manjunathbm2003/Embedded/tree/main/IoT%20based%20Hand%20Gloves", // Add your GitHub link here
+      technologies: ["MPU6050", "Microcontroller", "Embedded C"],
+      codeLink: "https://github.com/manjunathbm2003/Embedded/tree/main/IoT%20based%20Hand%20Gloves",
       type: "web",
     },
     {
       title: "Autonomous Delivery Robot",
       description:
-        "A robot prototype capable of delivering packages without human intervention, equipped with sensors and navigation algorithms for autonomous navigation and obstacle avoidance.",
+        "Robot prototype that autonomously navigates, avoids obstacles, and delivers packages to predefined locations without human intervention.",
       visualId: "autonomous-delivery-robot",
-      technologies: ["ROS", "Python", "Sensors", "Navigation"],
-      codeLink: "", // Add your GitHub link here
+      technologies: ["Sensors", "Navigation algorithms", "Robotics"],
       type: "mobile",
     },
     {
-      title: "Smart Access System using ESP32 Cam",
+      title: "Smart Access System",
       description:
-        "An access control system using ESP32 Cam that unlocks when an authorized face is detected, utilizing facial recognition technology for enhanced security.",
+        "Access control system that unlocks only on detecting an authorised face using ESP32-CAM and facial recognition for enhanced security.",
       visualId: "smart-access-esp32-cam",
-      technologies: ["ESP32", "OpenCV", "Face Recognition", "Embedded C"],
-      codeLink: "", // Add your GitHub link here
+      technologies: ["ESP32-CAM", "Facial recognition", "Embedded C"],
       type: "web",
     },
     {
-      title: "Fire Fighting Robot",
+      title: "Face Detection",
       description:
-        "A robot prototype that detects fire within a specific range and sprays water to extinguish it, equipped with flame sensors and water pump for autonomous fire suppression.",
-      visualId: "fire-fighting-robot",
-      technologies: ["Arduino", "Flame Sensors", "Water Pump", "Robotics"],
-      codeLink: "https://github.com/manjunathbm2003/Embedded/tree/main/Fire_Fighting_Robot", // Add your GitHub link here
-      type: "web",
-    },
-    {
-      title: "Face Detection using OpenCV",
-      description:
-        "A Python project using OpenCV to detect human faces with computer vision techniques for real-time face identification and tracking, applicable in security and surveillance.",
+        "Real-time face detection and tracking system built with Python and OpenCV, with potential use in security and authentication applications.",
       visualId: "face-detection-opencv",
-      technologies: ["Python", "OpenCV", "Computer Vision", "Machine Learning"],
-      codeLink: "", // Add your GitHub link here
+      technologies: ["Python", "OpenCV", "Computer vision"],
       type: "web",
     },
   ];
@@ -197,7 +228,7 @@ export default function PortfolioSection() {
             style={{ transformOrigin: "center" }}
           />
           <p className="text-xl text-muted-foreground mt-6 max-w-3xl mx-auto">
-            A showcase of innovative embedded systems, robotics, and IoT projects
+            AI tooling, automation, embedded systems, robotics, and IoT projects
           </p>
         </motion.div>
 
@@ -238,18 +269,19 @@ export default function PortfolioSection() {
                   ))}
                 </div>
                 <div className="flex space-x-4">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="flex items-center text-portfolio-primary hover:text-portfolio-primary/80 font-semibold p-0"
-                  >
-                    {project.type === "mobile" ? (
-                      <Smartphone className="mr-2 h-4 w-4" />
-                    ) : (
-                      <ExternalLink className="mr-2 h-4 w-4" />
-                    )}
-                    {project.type === "mobile" ? "App Store" : "Live Demo"}
-                  </Button>
+                  {project.demoLink && project.demoLink.trim() !== "" ? (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="flex items-center text-portfolio-primary hover:text-portfolio-primary/80 font-semibold p-0"
+                      asChild
+                    >
+                      <a href={project.demoLink} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="mr-2 h-4 w-4" />
+                        Live Demo
+                      </a>
+                    </Button>
+                  ) : null}
 
                   {project.codeLink && project.codeLink.trim() !== "" && (
                     <Button

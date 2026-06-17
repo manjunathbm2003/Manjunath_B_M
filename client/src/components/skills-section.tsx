@@ -12,23 +12,39 @@ export default function SkillsSection() {
 
   const skillCategories: SkillCategory[] = [
     {
-      title: "Embedded & firmware",
-      description: "Bare-metal and microcontroller work, from bring-up to stable field behavior.",
+      title: "AI & LLM",
+      description: "Applied AI tooling — from intent pipelines to structured, reliable outputs.",
       items: [
-        "Embedded C",
-        "Microcontrollers (Arduino, ESP32, STM32)",
-        "Peripherals & buses: SPI, I2C, UART, CAN",
+        "LLM integration (Ollama — local model inference)",
+        "Prompt engineering & intent classification",
+        "Context window management & output summarisation",
+        "RAG concepts",
       ],
     },
     {
-      title: "Software & integration",
-      description: "Scripting, tooling, and tying hardware into larger systems.",
-      items: ["Python", "ROS / RTOS", "Linux SBCs (e.g. Raspberry Pi)"],
+      title: "Data & automation",
+      description: "Scripts and pipelines that turn raw logs and project data into actionable insight.",
+      items: [
+        "Python",
+        "JIRA API",
+        "Excel automation (openpyxl)",
+        "Log parsing & data-driven analysis",
+      ],
     },
     {
-      title: "Automotive & ECUs",
-      description: "Embedded practice in vehicle and control-unit contexts.",
-      items: ["Automotive systems familiarity", "ECU-oriented development workflows"],
+      title: "Embedded & automotive",
+      description: "Microcontroller bring-up through ECU development and functional safety awareness.",
+      items: [
+        "Arduino, ESP32, STM32, Raspberry Pi",
+        "Embedded C",
+        "CAN / SPI / I2C / UART / UDS",
+        "ECU development & ISO 26262",
+      ],
+    },
+    {
+      title: "Robotics & tools",
+      description: "Hardware prototyping, perception, and the tooling that supports delivery.",
+      items: ["ROS", "RTOS", "OpenCV", "LiDAR", "3D printing", "Git"],
     },
   ];
 
@@ -65,7 +81,7 @@ export default function SkillsSection() {
         </motion.div>
 
         <motion.div
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+          className="grid md:grid-cols-2 gap-6 lg:gap-8"
           variants={container}
           initial="hidden"
           animate={headerInView ? "visible" : "hidden"}
