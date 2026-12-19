@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ChevronDown, Download, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import resumePdf from "@assets/Manjunath Resume Updated.pdf?url";
+import profileImage from "../../../images/profile.jpg";
 
 const container = {
   hidden: { opacity: 0 },
@@ -90,7 +91,7 @@ export default function HeroSection() {
           >
             {!profileImageError ? (
               <img
-                src="/images/profile.jpg"
+                src={profileImage}
                 alt="Manjunath B M"
                 className="w-full h-full object-cover"
                 onError={() => setProfileImageError(true)}
