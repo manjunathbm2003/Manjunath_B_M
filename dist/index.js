@@ -61,7 +61,7 @@ var RESUME_PATH = path.resolve(
   import.meta.dirname,
   "..",
   "attached_assets",
-  "Manjunath_BM_AI_Automation_Resume.pdf"
+  "Manjunath Resume Updated.pdf"
 );
 var MAX = { name: 120, email: 254, subject: 200, message: 8e3 };
 async function registerRoutes(app2) {
