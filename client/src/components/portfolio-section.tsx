@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 
 type ProjectVisualId =
   | "jira-ai-analysis-tool"
+  | "local-llm-web-app"
   | "log-automation-script"
   | "personal-portfolio-website"
   | "smart-hand-gloves"
@@ -50,6 +51,13 @@ const PROJECT_VISUALS: Record<
   }
 > = {
   "jira-ai-analysis-tool": {
+    primary: Bot,
+    secondary: Sparkles,
+    panel: "bg-gradient-to-br from-indigo-950/95 via-card to-violet-950/50",
+    primaryClass: "text-indigo-300",
+    secondaryClass: "text-violet-200/85",
+  },
+  "local-llm-web-app": {
     primary: Bot,
     secondary: Sparkles,
     panel: "bg-gradient-to-br from-indigo-950/95 via-card to-violet-950/50",
@@ -138,17 +146,25 @@ function ProjectFeaturedVisual({ id, title }: { id: ProjectVisualId; title: stri
 export default function PortfolioSection() {
   const projects: Project[] = [
     {
-      title: "JIRA-Based AI Analysis Tool",
+      title: "Jira Reporting & Planning Automation",
       description:
-        "End-to-end NLP pipeline with intent detection, function dispatch, LLM summarisation, and follow-up suggestions — plus multi-turn context memory across 2–3 prompts. Reduced manual data gathering and became a go-to internal tool for project planning Q&A.",
+        "Built Jira-integrated weekly HTML reporting and monthly I-Step planning for six products. Used by 6–12 testers, the reporting automation saves each tester about 30–60 minutes per product every weekly cycle and has remained in continuous use for about a year.",
       visualId: "jira-ai-analysis-tool",
-      technologies: ["Python", "JIRA API", "Excel", "Ollama"],
+      technologies: ["Python", "Jira REST API", "Excel", "HTML reporting"],
+      type: "web",
+    },
+    {
+      title: "Local LLM Agents & Planning Web App",
+      description:
+        "Integrated local Ollama models for planning and analysis, designed agent workflows, and configured Jira MCP with read-only access. Delivered a FastAPI web app with authentication and session handling, containerized with Docker and deployed on a local network.",
+      visualId: "local-llm-web-app",
+      technologies: ["Ollama", "MCP", "FastAPI", "Docker"],
       type: "web",
     },
     {
       title: "Log Automation Script",
       description:
-        "Parses read-before and read-after log files across many test iterations and auto-populates Excel with relevant entries, replacing tedious manual log review and significantly cutting analysis effort.",
+        "Analyzes pre- and post-flash logs across 100+ iterations, checking boot slots, network IP configuration, and software identification, then consolidating results in one Excel report.",
       visualId: "log-automation-script",
       technologies: ["Python", "openpyxl", "Log parsing"],
       type: "web",
@@ -156,16 +172,16 @@ export default function PortfolioSection() {
     {
       title: "Personal Portfolio Website",
       description:
-        "Built and deployed a personal portfolio entirely using Cursor IDE (AI-assisted coding) and hosted live on Vercel — demonstrating ability to ship a complete web project end to end outside of work.",
+        "Designed and deployed a personal portfolio website on Vercel to present engineering experience and project work.",
       visualId: "personal-portfolio-website",
-      technologies: ["Cursor IDE", "React", "Vercel"],
+      technologies: ["React", "Vercel"],
       demoLink: "https://manjunath-b-m.vercel.app",
       type: "web",
     },
     {
       title: "Smart Hand Gloves",
       description:
-        "Gloves for paralysed individuals that convert hand gestures into commands via real-time motion analysis using an MPU6050 accelerometer and gyroscope with microcontrollers.",
+        "Designed smart gloves using MPU6050-based gesture control, combining motion sensing and microcontroller-based processing.",
       visualId: "smart-hand-gloves",
       technologies: ["MPU6050", "Microcontroller", "Embedded C"],
       codeLink: "https://github.com/manjunathbm2003/Embedded/tree/main/IoT%20based%20Hand%20Gloves",
@@ -174,7 +190,7 @@ export default function PortfolioSection() {
     {
       title: "Autonomous Delivery Robot",
       description:
-        "Robot prototype that autonomously navigates, avoids obstacles, and delivers packages to predefined locations without human intervention.",
+        "Prototyped an autonomous delivery robot with obstacle avoidance.",
       visualId: "autonomous-delivery-robot",
       technologies: ["Sensors", "Navigation algorithms", "Robotics"],
       type: "mobile",
@@ -182,7 +198,7 @@ export default function PortfolioSection() {
     {
       title: "Smart Access System",
       description:
-        "Access control system that unlocks only on detecting an authorised face using ESP32-CAM and facial recognition for enhanced security.",
+        "Built an ESP32-CAM smart access system using face recognition for access control.",
       visualId: "smart-access-esp32-cam",
       technologies: ["ESP32-CAM", "Facial recognition", "Embedded C"],
       type: "web",
@@ -190,7 +206,7 @@ export default function PortfolioSection() {
     {
       title: "Face Detection",
       description:
-        "Real-time face detection and tracking system built with Python and OpenCV, with potential use in security and authentication applications.",
+        "Implemented real-time face detection using Python and OpenCV.",
       visualId: "face-detection-opencv",
       technologies: ["Python", "OpenCV", "Computer vision"],
       type: "web",
@@ -247,12 +263,6 @@ export default function PortfolioSection() {
               <div className="relative overflow-hidden">
                 <div className="origin-center transition-transform duration-300 group-hover:scale-105">
                   <ProjectFeaturedVisual id={project.visualId} title={project.title} />
-                </div>
-                <div className="project-overlay absolute inset-0 bg-portfolio-primary/90 opacity-0 group-hover:opacity-100 flex items-center justify-center">
-                  <div className="text-center text-white">
-                    <ExternalLink className="h-12 w-12 mx-auto mb-4" />
-                    <p className="font-semibold">View Project</p>
-                  </div>
                 </div>
               </div>
               <div className="p-5 sm:p-8">
@@ -312,8 +322,14 @@ export default function PortfolioSection() {
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ delay: 0.5, duration: 0.4 }}
         >
-          <Button className="bg-portfolio-primary text-white px-8 py-4 rounded-lg font-semibold hover:bg-portfolio-primary/90 transition-all duration-300 hover:scale-105 shadow-lg">
-            View All Projects
+          <Button
+            asChild
+            className="bg-portfolio-primary text-white px-8 py-4 rounded-lg font-semibold hover:bg-portfolio-primary/90 transition-all duration-300 hover:scale-105 shadow-lg"
+          >
+            <a href="https://github.com/manjunathbm2003" target="_blank" rel="noopener noreferrer">
+              Explore GitHub Projects
+              <ExternalLink className="ml-2 h-4 w-4" />
+            </a>
           </Button>
         </motion.div>
       </div>

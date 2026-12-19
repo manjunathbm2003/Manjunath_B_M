@@ -1,0 +1,12 @@
+RUN THIS WEBSITE LOCALLY
+
+1. Open a terminal in the project folder.
+2. Install dependencies (first run only):
+   npm install
+3. Start the local development server:
+   npm run dev
+4. Open this address in your browser:
+   http://127.0.0.1:5000
+5. Stop the server with Ctrl+C in the terminal.
+
+Optional: set SMTP_USER, SMTP_PASS, and CONTACT_INBOX in .env to enable contact-form email. The site itself can run without these settings.

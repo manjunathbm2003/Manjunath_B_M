@@ -12,39 +12,45 @@ export default function SkillsSection() {
 
   const skillCategories: SkillCategory[] = [
     {
-      title: "AI & LLM",
-      description: "Applied AI tooling — from intent pipelines to structured, reliable outputs.",
+      title: "AI, LLMs & agents",
+      description: "Local model integration and agent workflows for practical planning and analysis.",
       items: [
-        "LLM integration (Ollama — local model inference)",
-        "Prompt engineering & intent classification",
-        "Context window management & output summarisation",
-        "RAG concepts",
+        "Ollama: Llama 3.2, Gemma, and Phi-4",
+        "Prompt engineering and agent orchestration",
+        "GitHub Copilot custom instructions and skills",
+        "Model Context Protocol (MCP); Jira configured read-only",
       ],
     },
     {
       title: "Data & automation",
-      description: "Scripts and pipelines that turn raw logs and project data into actionable insight.",
+      description: "Automation that turns Jira, test, defect, and ECU log data into useful reports.",
       items: [
         "Python",
-        "JIRA API",
-        "Excel automation (openpyxl)",
-        "Log parsing & data-driven analysis",
+        "Jira REST API and batch scripting (.BAT)",
+        "Pandas, openpyxl, and Excel automation",
+        "Log parsing, HTML reporting, and data visualization",
       ],
     },
     {
-      title: "Embedded & automotive",
-      description: "Microcontroller bring-up through ECU development and functional safety awareness.",
+      title: "Applications & deployment",
+      description: "Internal web tools packaged for authenticated access across a local network.",
       items: [
-        "Arduino, ESP32, STM32, Raspberry Pi",
-        "Embedded C",
-        "CAN / SPI / I2C / UART / UDS",
-        "ECU development & ISO 26262",
+        "FastAPI and REST APIs",
+        "Authentication and session management",
+        "Docker and containerization",
+        "LAN deployment",
       ],
     },
     {
-      title: "Robotics & tools",
-      description: "Hardware prototyping, perception, and the tooling that supports delivery.",
-      items: ["ROS", "RTOS", "OpenCV", "LiDAR", "3D printing", "Git"],
+      title: "Planning, validation & tools",
+      description: "Automotive test planning and validation, backed by practical engineering tools.",
+      items: [
+        "Test coverage, execution tracking, and effort/FTE estimation",
+        "Risk analysis, ECU software validation, and UDS diagnostics",
+        "ECU flashing, defect reporting, and stability testing",
+        "Jira, E-Sys, EDIABAS, DLT Viewer, Wireshark, PuTTY, WinSCP",
+        "Embedded systems, ROS, RTOS, and electronics prototyping",
+      ],
     },
   ];
 

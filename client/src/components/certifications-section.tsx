@@ -16,19 +16,16 @@ export default function CertificationsSection() {
       title: "Functional Safety and ISO 26262",
       issuer: "Udemy",
       date: "January 2025",
-      description: "Comprehensive understanding of automotive functional safety standards and ISO 26262 compliance requirements"
     },
     {
       title: "IoT Foundations: Operating Systems Fundamentals",
       issuer: "LinkedIn Learning",
       date: "February 2024",
-      description: "Foundation knowledge in IoT systems and operating system fundamentals for embedded applications"
     },
     {
       title: "Learning FPGA Development",
       issuer: "LinkedIn Learning", 
       date: "September 2023",
-      description: "Practical skills in FPGA development and digital system design using hardware description languages"
     }
   ];
 

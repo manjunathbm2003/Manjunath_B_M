@@ -16,15 +16,15 @@ export default function ExperienceSection() {
     {
       title: "Engineer",
       company: "L&T Technology Services",
-      location: "India",
+      location: "Bengaluru, India",
       period: "2024 – Present",
       description: [
-        "Built a data-driven analysis & planning tool integrating JIRA API, Excel, and an Ollama LLM backend for natural language Q&A over project data.",
-        "Designed an intent classification system — mapping prompts to dedicated processing functions for precise, structured responses without hallucination.",
-        "Implemented multi-turn context memory (2–3 prior prompts) and an LLM-powered JIRA ticket summariser for concise, readable outputs.",
-        "Developed a log-processing automation script that reads read-before/read-after log files across iterations and exports structured results to Excel.",
-        "Contributed to BMW automotive systems integration — ECU development, system optimisation, and compliance testing to BMW quality standards.",
-        "Promoted from Associate Engineer to Engineer while delivering production-grade AI tools that reduced manual effort across the team.",
+        "Independently built a Python tool integrating the Jira REST API, Excel automation, and interactive HTML reporting; it supports 6–12 testers across six products and has been in continuous use for about a year.",
+        "Automated weekly reporting from Jira test, execution, and defect data, saving each tester approximately 30–60 minutes per product per cycle and eliminating manual report compilation.",
+        "Extended the tool for monthly I-Step planning and execution tracking, including Jira test-plan creation, test-case selection, effort/FTE estimates, risk, and coverage tracking.",
+        "Integrated local Ollama models (Llama 3.2, Gemma, Phi-4), developed agent workflows, and configured Jira MCP with read-only access; delivered a FastAPI web app with authentication and sessions, containerized with Docker for LAN access.",
+        "Automated pre-/post-flash log analysis across 100+ iterations, checking boot slots, network IP configuration, and software identification, then consolidating results into Excel.",
+        "Performed ECU software validation, flashing, UDS diagnostics, and stability testing; reproduced defects and reported them through Jira.",
       ],
       type: "full-time"
     },

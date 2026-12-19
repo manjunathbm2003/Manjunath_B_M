@@ -47,16 +47,13 @@ export default function AboutSection() {
               className="text-base sm:text-lg text-muted-foreground leading-relaxed"
               variants={{ initial: { opacity: 0, x: -20 }, animate: { opacity: 1, x: 0 } }}
             >
-              Electronics Engineering graduate with a strong pull toward both hardware and software. 
-              At L&T Technology Services I work on the BMW infotainment project — testing and validating automotive systems — and on the side I build internal tools that use AI and LLMs (Ollama) to cut team friction: for example, turning Jira data into clear HTML reports for test runs and defects. 
-              I like finding small problems and solving them with code until the whole team depends on it.
+              I&apos;m an AI &amp; Automation Engineer with 2+ years of experience across Python automation, Jira reporting and planning, local LLM workflows, and automotive ECU validation. At L&amp;T Technology Services, I built a Jira-to-HTML reporting and planning tool used by 6–12 testers across six products. It saves each tester around 30–60 minutes per product during every weekly reporting cycle and has been in continuous use for about a year.
             </motion.p>
             <motion.p
               className="text-base sm:text-lg text-muted-foreground leading-relaxed"
               variants={{ initial: { opacity: 0, x: -20 }, animate: { opacity: 1, x: 0 } }}
             >
-              My curiosity is in hardware you can touch: autonomous delivery robots, smart hand gloves for paralyzed users, STM32, CAN, and the like. 
-              I aim to join a product company that designs and builds hardware end-to-end — from PCB and firmware to the final product — not only testing it, but owning it.
+              I also integrated local Ollama models and Jira MCP workflows, then delivered a FastAPI web app with authentication and session handling in Docker for local-network access. My automotive work includes ECU flashing, UDS diagnostics, stability testing, and log analysis across 100+ iterations. I bring an Electronics &amp; Communication Engineering foundation and hands-on project experience in robotics, embedded systems, and IoT.
             </motion.p>
 
             <div className="grid grid-cols-2 gap-6 sm:gap-8 pt-6 sm:pt-8">
@@ -74,7 +71,7 @@ export default function AboutSection() {
               </div>
               <div>
                 <h4 className="font-semibold text-foreground mb-2">Specialization</h4>
-                <p className="text-muted-foreground">Data, AI & Automation · Embedded · Automotive ECUs</p>
+                <p className="text-muted-foreground">AI &amp; automation · Local LLMs · ECU validation</p>
               </div>
             </div>
           </div>
@@ -110,7 +107,7 @@ export default function AboutSection() {
                     Focus areas
                   </p>
                   <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-foreground/90">
-                    Embedded · AI & LLMs · Automotive · Data & automation
+                    Python automation · Local LLM agents · Automotive ECU validation
                   </p>
                 </div>
               </div>
