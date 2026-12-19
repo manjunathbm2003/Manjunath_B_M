@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown, Download, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import resumePdf from "@assets/Manjunath Resume Updated.pdf?url";
+import resumePdf from "@assets/Manjunath_BM_AI_Automation_Resume.pdf?url";
 
 const container = {
   hidden: { opacity: 0 },
