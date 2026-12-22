@@ -536,6 +536,78 @@ async function sendContactMail(opts) {
   });
 }
 
+// server/contact.ts
+var MAX = { name: 120, email: 254, subject: 200, message: 8e3 };
+async function handleContact(requestBody) {
+  const input = requestBody ?? {};
+  try {
+    const name = String(input.name ?? "").trim();
+    const email = String(input.email ?? "").trim();
+    const subject = String(input.subject ?? "").trim();
+    const message = String(input.message ?? "").trim();
+    if (!name || !email || !subject || !message) {
+      return {
+        status: 400,
+        body: {
+          message: "All fields are required"
+        }
+      };
+    }
+    if (name.length > MAX.name || email.length > MAX.email || subject.length > MAX.subject || message.length > MAX.message) {
+      return {
+        status: 400,
+        body: {
+          message: "One or more fields are too long"
+        }
+      };
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return {
+        status: 400,
+        body: {
+          message: "Invalid email format"
+        }
+      };
+    }
+    if (!isMailConfigured()) {
+      console.warn(
+        "Contact form: SMTP_USER / SMTP_PASS not set \u2014 set them to receive emails."
+      );
+      return {
+        status: 503,
+        body: {
+          message: "Contact email is not configured on the server yet. Please email directly or try again later."
+        }
+      };
+    }
+    await sendContactMail({ fromName: name, fromEmail: email, subject, message });
+    return {
+      status: 200,
+      body: {
+        message: "Message sent successfully"
+      }
+    };
+  } catch (error) {
+    const err = error;
+    if (err.message === "EMAIL_NOT_CONFIGURED") {
+      return {
+        status: 503,
+        body: {
+          message: "Contact email is not configured on the server yet. Please email directly or try again later."
+        }
+      };
+    }
+    console.error("Contact form / mail error:", error);
+    return {
+      status: 500,
+      body: {
+        message: "Could not send your message. Please try again later or use the email address on this page."
+      }
+    };
+  }
+}
+
 // server/routes.ts
 var RESUME_PATH = path.resolve(
   import.meta.dirname,
@@ -543,54 +615,10 @@ var RESUME_PATH = path.resolve(
   "attached_assets",
   "Manjunath Resume Updated.pdf"
 );
-var MAX = { name: 120, email: 254, subject: 200, message: 8e3 };
 async function registerRoutes(app2) {
   app2.post("/api/contact", async (req, res) => {
-    try {
-      const name = String(req.body?.name ?? "").trim();
-      const email = String(req.body?.email ?? "").trim();
-      const subject = String(req.body?.subject ?? "").trim();
-      const message = String(req.body?.message ?? "").trim();
-      if (!name || !email || !subject || !message) {
-        return res.status(400).json({
-          message: "All fields are required"
-        });
-      }
-      if (name.length > MAX.name || email.length > MAX.email || subject.length > MAX.subject || message.length > MAX.message) {
-        return res.status(400).json({
-          message: "One or more fields are too long"
-        });
-      }
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        return res.status(400).json({
-          message: "Invalid email format"
-        });
-      }
-      if (!isMailConfigured()) {
-        console.warn(
-          "Contact form: SMTP_USER / SMTP_PASS not set \u2014 configure .env to receive emails."
-        );
-        return res.status(503).json({
-          message: "Contact email is not configured on the server yet. Please email directly or try again later."
-        });
-      }
-      await sendContactMail({ fromName: name, fromEmail: email, subject, message });
-      res.status(200).json({
-        message: "Message sent successfully"
-      });
-    } catch (error) {
-      const err = error;
-      if (err.message === "EMAIL_NOT_CONFIGURED") {
-        return res.status(503).json({
-          message: "Contact email is not configured on the server yet. Please email directly or try again later."
-        });
-      }
-      console.error("Contact form / mail error:", error);
-      res.status(500).json({
-        message: "Could not send your message. Please try again later or use the email address on this page."
-      });
-    }
+    const { status, body } = await handleContact(req.body);
+    res.status(status).json(body);
   });
   app2.post("/api/chat", async (req, res) => {
     const { status, body } = await handleChat(req.body, req.ip ?? "unknown");

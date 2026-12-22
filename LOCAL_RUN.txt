@@ -18,3 +18,9 @@ CHATBOT
 3. Vercel: Project Settings > Environment Variables > add GEMINI_API_KEY, then redeploy.
 4. To change what the chatbot knows, edit shared/portfolio.ts. The page sections use the same file.
 5. Run the chatbot tests with: npm test
+
+CONTACT FORM EMAIL
+
+1. Turn on 2-Step Verification for your Google account, then create an app password at https://myaccount.google.com/apppasswords
+2. Vercel: Project Settings > Environment Variables > add SMTP_USER (your Gmail address) and SMTP_PASS (the app password), then redeploy.
+3. Optional: set CONTACT_INBOX to receive messages at a different address.
