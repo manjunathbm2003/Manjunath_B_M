@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown, Download, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { profile } from "@shared/portfolio";
 import resumePdf from "../../../Manjunath Resume Updated.pdf?url";
 import profileImage from "../../../images/profile.jpg";
 
@@ -106,7 +107,7 @@ export default function HeroSection() {
               Manjunath B M
             </h1>
             <p className="text-base sm:text-xl md:text-2xl font-light mb-4 sm:mb-8 text-white/90 px-0 sm:px-2">
-              AI & Automation Engineer @ L&T Technology Services | Automotive Tooling, Local LLMs & ECU Validation
+              {profile.headline}
             </p>
             <p className="text-sm sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed text-white/80 px-0">
               I build Python and Jira automation, local LLM workflows, and web tools that help automotive teams plan and validate ECU software—with measurable time savings for testers.

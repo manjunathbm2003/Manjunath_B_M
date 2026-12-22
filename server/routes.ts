@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import path from "path";
+import { handleChat } from "./chat/handler";
 import { isMailConfigured, sendContactMail } from "./sendContactMail";
 
 const RESUME_PATH = path.resolve(
@@ -73,6 +74,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         message: "Could not send your message. Please try again later or use the email address on this page.",
       });
     }
+  });
+
+  // Portfolio chatbot (on Vercel, api/chat.ts serves this route)
+  app.post("/api/chat", async (req, res) => {
+    const { status, body } = await handleChat(req.body, req.ip ?? "unknown");
+    res.status(status).json(body);
   });
 
   // Resume download endpoint

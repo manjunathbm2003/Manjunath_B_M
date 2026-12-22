@@ -1,34 +1,9 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Award, Calendar, ExternalLink } from "lucide-react";
-
-interface Certification {
-  title: string;
-  issuer: string;
-  date: string;
-  description?: string;
-  link?: string;
-}
+import { certifications } from "@shared/portfolio";
 
 export default function CertificationsSection() {
-  const certifications: Certification[] = [
-    {
-      title: "Functional Safety and ISO 26262",
-      issuer: "Udemy",
-      date: "January 2025",
-    },
-    {
-      title: "IoT Foundations: Operating Systems Fundamentals",
-      issuer: "LinkedIn Learning",
-      date: "February 2024",
-    },
-    {
-      title: "Learning FPGA Development",
-      issuer: "LinkedIn Learning", 
-      date: "September 2023",
-    }
-  ];
-
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const container = {

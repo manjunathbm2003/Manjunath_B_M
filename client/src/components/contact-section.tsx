@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { profile } from "@shared/portfolio";
 
 interface FormData {
   name: string;
@@ -77,23 +78,23 @@ export default function ContactSection() {
     {
       icon: Mail,
       label: "Email",
-      value: "bmm0798@gmail.com",
+      value: profile.email,
     },
     {
       icon: Phone,
       label: "Phone",
-      value: "+91 9945761637",
+      value: profile.phone,
     },
     {
       icon: MapPin,
       label: "Location",
-      value: "Mysore, Karnataka",
+      value: profile.location,
     },
   ];
 
   const socialLinks = [
-    { icon: Linkedin, href: "https://linkedin.com/in/manjunath-b-m", label: "LinkedIn" },
-    { icon: Github, href: "https://github.com/manjunathbm2003/Embedded", label: "GitHub" },
+    { icon: Linkedin, href: profile.linkedin, label: "LinkedIn" },
+    { icon: Github, href: profile.github, label: "GitHub" },
     { icon: Twitter, href: "#", label: "Twitter" },
   ];
 

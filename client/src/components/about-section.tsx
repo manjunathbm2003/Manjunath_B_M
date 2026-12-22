@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Code } from "lucide-react";
+import { education, profile } from "@shared/portfolio";
 
 const stagger = {
   initial: {},
@@ -47,31 +48,31 @@ export default function AboutSection() {
               className="text-base sm:text-lg text-muted-foreground leading-relaxed"
               variants={{ initial: { opacity: 0, x: -20 }, animate: { opacity: 1, x: 0 } }}
             >
-              I&apos;m an AI &amp; Automation Engineer with 2+ years of experience across Python automation, Jira reporting and planning, local LLM workflows, and automotive ECU validation. At L&amp;T Technology Services, I built a Jira-to-HTML reporting and planning tool used by 6–12 testers across six products. It saves each tester around 30–60 minutes per product during every weekly reporting cycle and has been in continuous use for about a year.
+              {profile.about[0]}
             </motion.p>
             <motion.p
               className="text-base sm:text-lg text-muted-foreground leading-relaxed"
               variants={{ initial: { opacity: 0, x: -20 }, animate: { opacity: 1, x: 0 } }}
             >
-              I also integrated local Ollama models and Jira MCP workflows, then delivered a FastAPI web app with authentication and session handling in Docker for local-network access. My automotive work includes ECU flashing, UDS diagnostics, stability testing, and log analysis across 100+ iterations. I bring an Electronics &amp; Communication Engineering foundation and hands-on project experience in robotics, embedded systems, and IoT.
+              {profile.about[1]}
             </motion.p>
 
             <div className="grid grid-cols-2 gap-6 sm:gap-8 pt-6 sm:pt-8">
               <div>
                 <h4 className="font-semibold text-foreground mb-2">Location</h4>
-                <p className="text-muted-foreground">Mysore, Karnataka</p>
+                <p className="text-muted-foreground">{profile.location}</p>
               </div>
               <div>
                 <h4 className="font-semibold text-foreground mb-2">Experience</h4>
-                <p className="text-muted-foreground">2+ Years</p>
+                <p className="text-muted-foreground">{profile.experience}</p>
               </div>
               <div>
                 <h4 className="font-semibold text-foreground mb-2">Education</h4>
-                <p className="text-muted-foreground">B.E. Electronics & Communication</p>
+                <p className="text-muted-foreground">{education.shortDegree}</p>
               </div>
               <div>
                 <h4 className="font-semibold text-foreground mb-2">Specialization</h4>
-                <p className="text-muted-foreground">AI &amp; automation · Local LLMs · ECU validation</p>
+                <p className="text-muted-foreground">{profile.specialization}</p>
               </div>
             </div>
           </div>

@@ -19,26 +19,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-type ProjectVisualId =
-  | "jira-ai-analysis-tool"
-  | "local-llm-web-app"
-  | "log-automation-script"
-  | "personal-portfolio-website"
-  | "smart-hand-gloves"
-  | "autonomous-delivery-robot"
-  | "smart-access-esp32-cam"
-  | "face-detection-opencv";
-
-interface Project {
-  title: string;
-  description: string;
-  visualId: ProjectVisualId;
-  technologies: string[];
-  demoLink?: string;
-  codeLink?: string;
-  type: "web" | "mobile";
-}
+import { projects, type ProjectVisualId } from "@shared/portfolio";
 
 const PROJECT_VISUALS: Record<
   ProjectVisualId,
@@ -144,75 +125,6 @@ function ProjectFeaturedVisual({ id, title }: { id: ProjectVisualId; title: stri
 }
 
 export default function PortfolioSection() {
-  const projects: Project[] = [
-    {
-      title: "Jira Reporting & Planning Automation",
-      description:
-        "Built Jira-integrated weekly HTML reporting and monthly I-Step planning for six products. Used by 6–12 testers, the reporting automation saves each tester about 30–60 minutes per product every weekly cycle and has remained in continuous use for about a year.",
-      visualId: "jira-ai-analysis-tool",
-      technologies: ["Python", "Jira REST API", "Excel", "HTML reporting"],
-      type: "web",
-    },
-    {
-      title: "Local LLM Agents & Planning Web App",
-      description:
-        "Integrated local Ollama models for planning and analysis, designed agent workflows, and configured Jira MCP with read-only access. Delivered a FastAPI web app with authentication and session handling, containerized with Docker and deployed on a local network.",
-      visualId: "local-llm-web-app",
-      technologies: ["Ollama", "MCP", "FastAPI", "Docker"],
-      type: "web",
-    },
-    {
-      title: "Log Automation Script",
-      description:
-        "Analyzes pre- and post-flash logs across 100+ iterations, checking boot slots, network IP configuration, and software identification, then consolidating results in one Excel report.",
-      visualId: "log-automation-script",
-      technologies: ["Python", "openpyxl", "Log parsing"],
-      type: "web",
-    },
-    {
-      title: "Personal Portfolio Website",
-      description:
-        "Designed and deployed a personal portfolio website on Vercel to present engineering experience and project work.",
-      visualId: "personal-portfolio-website",
-      technologies: ["React", "Vercel"],
-      demoLink: "https://manjunath-b-m.vercel.app",
-      type: "web",
-    },
-    {
-      title: "Smart Hand Gloves",
-      description:
-        "Designed smart gloves using MPU6050-based gesture control, combining motion sensing and microcontroller-based processing.",
-      visualId: "smart-hand-gloves",
-      technologies: ["MPU6050", "Microcontroller", "Embedded C"],
-      codeLink: "https://github.com/manjunathbm2003/Embedded/tree/main/IoT%20based%20Hand%20Gloves",
-      type: "web",
-    },
-    {
-      title: "Autonomous Delivery Robot",
-      description:
-        "Prototyped an autonomous delivery robot with obstacle avoidance.",
-      visualId: "autonomous-delivery-robot",
-      technologies: ["Sensors", "Navigation algorithms", "Robotics"],
-      type: "mobile",
-    },
-    {
-      title: "Smart Access System",
-      description:
-        "Built an ESP32-CAM smart access system using face recognition for access control.",
-      visualId: "smart-access-esp32-cam",
-      technologies: ["ESP32-CAM", "Facial recognition", "Embedded C"],
-      type: "web",
-    },
-    {
-      title: "Face Detection",
-      description:
-        "Implemented real-time face detection using Python and OpenCV.",
-      visualId: "face-detection-opencv",
-      technologies: ["Python", "OpenCV", "Computer vision"],
-      type: "web",
-    },
-  ];
-
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const container = {

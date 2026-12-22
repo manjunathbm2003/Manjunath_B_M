@@ -1,57 +1,9 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Building, Calendar, MapPin } from "lucide-react";
-
-interface Experience {
-  title: string;
-  company: string;
-  location: string;
-  period: string;
-  description: string[];
-  type: "full-time" | "internship" | "freelance";
-}
+import { experiences } from "@shared/portfolio";
 
 export default function ExperienceSection() {
-  const experiences: Experience[] = [
-    {
-      title: "Engineer",
-      company: "L&T Technology Services",
-      location: "Bengaluru, India",
-      period: "2024 – Present",
-      description: [
-        "Independently built a Python tool integrating the Jira REST API, Excel automation, and interactive HTML reporting; it supports 6–12 testers across six products and has been in continuous use for about a year.",
-        "Automated weekly reporting from Jira test, execution, and defect data, saving each tester approximately 30–60 minutes per product per cycle and eliminating manual report compilation.",
-        "Extended the tool for monthly I-Step planning and execution tracking, including Jira test-plan creation, test-case selection, effort/FTE estimates, risk, and coverage tracking.",
-        "Integrated local Ollama models (Llama 3.2, Gemma, Phi-4), developed agent workflows, and configured Jira MCP with read-only access; delivered a FastAPI web app with authentication and sessions, containerized with Docker for LAN access.",
-        "Automated pre-/post-flash log analysis across 100+ iterations, checking boot slots, network IP configuration, and software identification, then consolidating results into Excel.",
-        "Performed ECU software validation, flashing, UDS diagnostics, and stability testing; reproduced defects and reported them through Jira.",
-      ],
-      type: "full-time"
-    },
-    {
-      title: "Intern",
-      company: "Yolabs",
-      location: "India",
-      period: "April 2024 – June 2024",
-      description: [
-        "Worked on robotics projects using ROS and RTOS.",
-        "Assisted in development and testing of robotic systems for real-world applications.",
-      ],
-      type: "internship"
-    },
-    {
-      title: "Freelancer – Electronics Projects",
-      company: "Independent",
-      location: "Remote",
-      period: "2022 – 2024",
-      description: [
-        "Completed 15+ electronics projects including microcontroller-based systems and IoT applications.",
-        "Developed expertise in hardware-software integration, debugging, and prototyping.",
-      ],
-      type: "freelance"
-    }
-  ];
-
   const getTypeColor = (type: string) => {
     switch (type) {
       case "full-time":
